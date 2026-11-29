@@ -16,7 +16,7 @@ Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The
 clone command selects the branch containing this README and the implementation.
 
 ```sh
-git clone --branch codex/readme https://github.com/fielddynamics/evm.git
+git clone --branch codex/de442-data-pipeline https://github.com/fielddynamics/evm.git
 cd evm
 uv sync --locked --extra generation
 uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
@@ -155,3 +155,10 @@ uv run --locked --extra generation ruff format --check .
 uv run --locked --extra generation mypy
 uv run --locked --extra generation python -m unittest discover -s tests
 ```
+
+## Build data from full DE442
+
+The [DE442 build and audit guide](docs/architecture/de442-data-build.md)
+shows how to generate, verify, and distribute a model-only archive.
+The full source kernel is downloaded into temporary storage, and the
+archive can be queried with the standard-library runtime.

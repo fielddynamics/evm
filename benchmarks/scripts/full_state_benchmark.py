@@ -13,18 +13,19 @@ from time import perf_counter
 
 import numpy as np
 import spiceypy
-from earth_full_span import DAY, decode_bundle, extract_subset, sizes
-from planet_full_span import LINKS_BY_TARGET, PLANETS, REMAINING
+from earth_full_span import DAY, extract_subset, sizes
+from planet_full_span import LINKS_BY_TARGET
 
 from evm.domain import Body
 from evm.ephemeris import SPKSource
 from evm.runtime import BodyModel, Ephemeris
-
-TARGETS = (*PLANETS, *REMAINING)
+from evm.runtime.segmented import decode_segments
 
 
 def error_metrics(actual, expected, epochs):
     residual = actual - expected
+    if not epochs.size:
+        return {"position_m": None, "velocity_mm_per_s": None}
 
     def norm_stats(components, scale):
         errors = np.linalg.norm(components, axis=1) * scale
@@ -167,7 +168,7 @@ def compose(local, metadata):
             result[target] = local[target] + resolve(metadata[target]["reference_id"])
         return result[target]
 
-    for target in TARGETS:
+    for target in local:
         resolve(target)
     return result
 
@@ -178,17 +179,19 @@ def main():
     parser.add_argument("--artifacts", type=Path, required=True)
     args = parser.parse_args()
     metadata = {
-        target: json.loads(
-            (args.artifacts / f"{target}.json").read_text(encoding="utf-8")
-        )
-        for target in TARGETS
+        int(path.stem): json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(args.artifacts.glob("*.json"))
+        if path.stem.isdecimal()
     }
+    targets = tuple(metadata)
+    if not targets:
+        parser.error("No target metadata found in artifact directory")
     with SPKSource(args.kernel) as source:
         kernel_hash = source.sha256()
     if any(row["kernel_sha256"] != kernel_hash for row in metadata.values()):
         parser.error("Artifacts must be generated from the selected kernel")
     segments = {}
-    for target in TARGETS:
+    for target in targets:
         packed = (args.artifacts / f"{target}.evs").read_bytes()
         trial = args.artifacts / f"{target}.bsp"
         row = metadata[target]
@@ -198,9 +201,9 @@ def main():
             or trial.stat().st_size != row["chebyshev"]["bytes"]
         ):
             parser.error(f"Artifact metadata mismatch for NAIF {target}")
-        segments[target] = list(decode_bundle(packed))
+        segments[target] = list(decode_segments(packed))
     boundaries = np.array(
-        [segments[TARGETS[0]][0][0], *(piece[1] for piece in segments[TARGETS[0]])]
+        [segments[targets[0]][0][0], *(piece[1] for piece in segments[targets[0]])]
     )
     if any(
         [pieces[0][0], *(p[1] for p in pieces)] != boundaries.tolist()
@@ -214,15 +217,15 @@ def main():
     def spice_query_set():
         local = {
             target: cspice_states(target, metadata[target]["reference_id"], epochs)
-            for target in TARGETS
+            for target in targets
         }
-        global_states = {target: cspice_states(target, 0, epochs) for target in TARGETS}
+        global_states = {target: cspice_states(target, 0, epochs) for target in targets}
         global_states[0] = np.zeros((epochs.size, 6))
         return local, global_states
 
     def spice_join_set():
         results = {}
-        for target in TARGETS:
+        for target in targets:
             joins = chebyshev_joins(
                 boundaries[0],
                 boundaries[-1],
@@ -234,10 +237,10 @@ def main():
         return results
 
     truth_local, truth_global = with_kernels([args.kernel], spice_query_set)
-    cheb_paths = [args.artifacts / f"{target}.bsp" for target in TARGETS]
+    cheb_paths = [args.artifacts / f"{target}.bsp" for target in targets]
     cheb_local, cheb_global = with_kernels(cheb_paths, spice_query_set)
     fourier_local = {
-        target: local_batch(segments[target], boundaries, epochs) for target in TARGETS
+        target: local_batch(segments[target], boundaries, epochs) for target in targets
     }
     fourier_global = compose(fourier_local, metadata)
     truth_joins = with_kernels([args.kernel], spice_join_set)
@@ -247,7 +250,7 @@ def main():
     rows = {}
     runtime_position_difference = 0.0
     runtime_velocity_difference = 0.0
-    for target in TARGETS:
+    for target in targets:
         local_metrics = error_metrics(
             fourier_local[target], truth_local[target], epochs
         )
@@ -301,7 +304,7 @@ def main():
         }
 
     pairs = {}
-    for target, reference in combinations((*TARGETS, 0), 2):
+    for target, reference in combinations((*targets, 0), 2):
         expected = truth_global[target] - truth_global[reference]
         pairs[f"{target}/{reference}"] = {
             "fourier": error_metrics(
@@ -315,7 +318,7 @@ def main():
     timed_epochs = epochs[np.linspace(0, epochs.size - 1, 48, dtype=int)]
     queries = [
         (target, reference, float(epoch))
-        for target in TARGETS
+        for target in targets
         for reference in dict.fromkeys((metadata[target]["reference_id"], 0))
         for epoch in timed_epochs
     ]
@@ -335,15 +338,22 @@ def main():
         extract_subset(
             args.kernel,
             exact_path,
-            *metadata[TARGETS[0]]["valid_et_s"],
-            set().union(*LINKS_BY_TARGET.values()),
+            *metadata[targets[0]]["valid_et_s"],
+            set().union(
+                *(
+                    {tuple(pair) for pair in row["source_links"]}
+                    if "source_links" in row
+                    else LINKS_BY_TARGET[target]
+                    for target, row in metadata.items()
+                )
+            ),
         )
         exact_local, exact_global = with_kernels([exact_path], spice_query_set)
         exact_time = with_kernels([exact_path], native_time)
         subset_exact = all(
             np.array_equal(exact_local[target], truth_local[target])
             and np.array_equal(exact_global[target], truth_global[target])
-            for target in TARGETS
+            for target in targets
         )
         exact_size = sizes(exact_path.read_bytes())
 

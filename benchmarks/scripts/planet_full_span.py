@@ -102,7 +102,18 @@ LARGER_TERM_COUNTS = (*TERM_COUNTS, 3584, 4096, 5120, 6144, 8192)
 
 
 def compare(
-    source, kernel, body, start, stop, directory, maximum_bytes, artifacts=None
+    source,
+    kernel,
+    body,
+    start,
+    stop,
+    directory,
+    maximum_bytes,
+    artifacts=None,
+    *,
+    interior_count=10,
+    links=None,
+    source_hash=None,
 ):
     target = body["body_id"]
     reference = body["reference_id"]
@@ -118,17 +129,17 @@ def compare(
 
     source.require_coverage(target, reference, start, stop)
     selection = np.arange(start, stop, step) + 0.37 * step
-    boundaries, interior_start, interior_stop = partition(start, stop)
+    boundaries, interior_start, interior_stop = partition(start, stop, interior_count)
     interior = boundaries[
         (boundaries >= interior_start) & (boundaries <= interior_stop)
     ]
     shortest = float(np.diff(interior).min())
     fft_length = round((shortest + 365 * DAY) / step)
-    # Ten interior pieces store 52 bytes per term before index and edge overhead.
+    # Each interior piece stores 52 bytes per term, before index and edge overhead.
     term_counts = tuple(
         n
         for n in LARGER_TERM_COUNTS
-        if 520 * n < maximum_bytes and n <= (fft_length - 1) // 2
+        if 52 * interior_count * n < maximum_bytes and n <= (fft_length - 1) // 2
     )
     if not term_counts:
         raise ValueError("Byte cap is too small for an interior Fourier piece set")
@@ -140,6 +151,7 @@ def compare(
         term_counts=term_counts,
         edge_terms=(4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 26),
         edge_budget=SELECTION_GOAL_KM / 4,
+        interior_count=interior_count,
     )
     candidates = [
         candidate for candidate in fourier if len(candidate[1]) <= maximum_bytes
@@ -188,7 +200,8 @@ def compare(
     trial.write_bytes(cheb_payload)
     cheb = cspice_positions(trial, final, target, reference)
     exact = directory / "exact.bsp"
-    extract_subset(kernel, exact, start, stop, LINKS_BY_TARGET[target])
+    subset_links = LINKS_BY_TARGET[target] if links is None else links
+    extract_subset(kernel, exact, start, stop, subset_links)
     exact_positions = cspice_positions(exact, final, target, reference)
     result = {
         "name": body["name"],
@@ -215,8 +228,9 @@ def compare(
         (artifacts / f"{target}.bsp").write_bytes(cheb_payload)
         metadata = {
             **result,
-            "kernel_sha256": source.sha256(),
+            "kernel_sha256": source_hash or source.sha256(),
             "valid_et_s": [start, stop],
+            "source_links": sorted(subset_links),
         }
         (artifacts / f"{target}.json").write_text(
             json.dumps(metadata, indent=2) + "\n", encoding="utf-8"

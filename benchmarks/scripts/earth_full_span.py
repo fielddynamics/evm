@@ -6,7 +6,6 @@ import json
 import sys
 from math import ceil, tau
 from pathlib import Path
-from struct import Struct
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -17,14 +16,13 @@ from evm.discovery.periodic import PeriodicFit
 from evm.domain import Body, Epicycle, EpicycleSystem
 from evm.ephemeris import SPKSource
 from evm.runtime import BodyModel, Ephemeris
+from evm.runtime.segmented import ENTRY, HEADER, decode_segments
 from evm.serialization.periodic import pack_periodic, unpack_periodic
 
 STEP = DAY / 4
 PADDING_DAYS = 730
 BYTE_CAPS = (1_443_840, 1_672_680, 7_157_760)
 TERM_COUNTS = (2048, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 4096, 6144, 8192)
-HEADER = Struct("<4sId")
-ENTRY = Struct("<dI")
 EARTH_LINKS = frozenset({(399, 3), (3, 0), (10, 0)})
 RECORD_DAYS = (4, 8, 12, 16, 24, 32, 40, 44, 48, 56, 64)
 DEGREES = (5, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27)
@@ -77,14 +75,14 @@ def edge_coefficients(start, stop, training, observations, terms, extension):
     return pack_periodic(epoch, period, system)
 
 
-def partition(start, stop):
+def partition(start, stop, interior_count=10):
     first = start + PADDING_DAYS * DAY
     last = stop - PADDING_DAYS * DAY
     interior_days = round((last - first) / DAY)
     edges = np.concatenate(
         (
             np.arange(start, first, 16 * DAY),
-            first + np.round(np.linspace(0, interior_days, 11)) * DAY,
+            first + np.round(np.linspace(0, interior_days, interior_count + 1)) * DAY,
             np.arange(last + 16 * DAY, stop, 16 * DAY),
             [stop],
         )
@@ -96,24 +94,6 @@ def bundle(start, pieces):
     return HEADER.pack(b"EVS1", len(pieces), start) + b"".join(
         ENTRY.pack(stop, len(payload)) + payload for stop, payload in pieces
     )
-
-
-def decode_bundle(payload):
-    magic, count, start = HEADER.unpack_from(payload)
-    if magic != b"EVS1" or not count:
-        raise ValueError("Invalid segmented Fourier header")
-    offset = HEADER.size
-    for index in range(count):
-        stop, size = ENTRY.unpack_from(payload, offset)
-        offset += ENTRY.size
-        if not start < stop or offset + size > len(payload):
-            raise ValueError("Invalid segmented Fourier interval or length")
-        epoch, _, system = unpack_periodic(payload[offset : offset + size])
-        offset += size
-        yield start, stop, epoch, system
-        start = stop
-    if offset != len(payload):
-        raise ValueError("Unexpected bytes after the final segment")
 
 
 def predict_bundle(segments, epochs):
@@ -145,8 +125,9 @@ def fourier_candidates(
     term_counts=TERM_COUNTS,
     edge_terms=(18, 20, 22, 24, 26),
     edge_budget=None,
+    interior_count=10,
 ):
-    edges, first, last = partition(start, stop)
+    edges, first, last = partition(start, stop, interior_count)
     pieces = {terms: [] for terms in term_counts}
     worst = {terms: 0.0 for terms in term_counts}
     for left, right in zip(edges[:-1], edges[1:], strict=True):
@@ -360,7 +341,7 @@ def holdout(start, stop, boundaries):
 
 def check_fourier(candidate, final, expected, start, stop, target=399):
     row, payload = candidate
-    segments = list(decode_bundle(payload))
+    segments = list(decode_segments(payload))
     actual, jumps = predict_bundle(segments, final)
     worst = np.linalg.norm(actual - expected, axis=1).argmax()
     checks = np.unique(
