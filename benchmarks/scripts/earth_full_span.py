@@ -240,6 +240,7 @@ def chebyshev_candidates(
     limits,
     *,
     target=399,
+    reference=10,
     record_days=RECORD_DAYS,
     degrees=DEGREES,
 ):
@@ -261,15 +262,15 @@ def chebyshev_candidates(
                 nodes, observations.reshape(nodes.size, -1), degree
             ).reshape(degree + 1, records, 3)
             file.unlink(missing_ok=True)
-            handle = spiceypy.spkopn(str(file), "Sun-relative fitted positions", 0)
+            handle = spiceypy.spkopn(str(file), "Fitted relative positions", 0)
             spiceypy.spkw02(
                 handle,
                 target,
-                10,
+                reference,
                 "J2000",
                 start,
                 stop,
-                "Target relative to Sun",
+                "Fitted relative position",
                 step,
                 records,
                 degree,
@@ -319,10 +320,12 @@ def chebyshev_candidates(
     return best
 
 
-def cspice_positions(path, epochs, target=399):
+def cspice_positions(path, epochs, target=399, reference=10):
     spiceypy.furnsh(str(path))
     try:
-        states, _ = spiceypy.spkezr(str(target), epochs, "J2000", "NONE", "10")
+        states, _ = spiceypy.spkezr(
+            str(target), epochs, "J2000", "NONE", str(reference)
+        )
         return states[:, :3]
     finally:
         spiceypy.unload(str(path))
@@ -375,7 +378,7 @@ def check_fourier(candidate, final, expected, start, stop, target=399):
     for index in np.unique(indices):
         begin, end, epoch, system = segments[index]
         model = BodyModel(
-            Body(target, "Sun-relative benchmark fixture", "body_center", 0),
+            Body(target, "Relative position benchmark fixture", "body_center", 0),
             epoch,
             (begin, end),
             system,

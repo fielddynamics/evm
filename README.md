@@ -104,3 +104,7 @@ SPK fits at three common byte caps.
 The [eight-planet benchmark](benchmarks/results/planet-full-span.md)
 compares all catalogue planets against matched-size Chebyshev refits
 and exact DE442s subsets over the full kernel interval.
+
+The [full DE442s inventory benchmark](benchmarks/results/de442s-all-targets.md)
+adds the Sun, Moon, Pluto system barycenter, and three inner-planet
+barycenters. Use `--all-targets` to benchmark all 14 target IDs.
