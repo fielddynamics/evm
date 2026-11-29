@@ -91,3 +91,8 @@ separate final grid.
 The [30-year Earth–Sun benchmark](benchmarks/results/earth-30-year.md)
 uses a smooth periodic continuation and evaluates one model across
 2000–2030 TDB with the existing runtime.
+
+The [maximum-error comparison](benchmarks/results/earth-accuracy.md)
+benchmarks Fourier and Chebyshev fits under common byte caps. The packed
+Fourier codec stores the shared period once and preserves float64
+coefficients.

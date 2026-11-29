@@ -65,6 +65,11 @@ class PeriodicFit:
         eligible = self._spectrum[1 : (self._count - 1) // 2 + 1]
         self._ranked = np.argsort(-np.linalg.norm(eligible, axis=1), kind="stable") + 1
 
+    @property
+    def period_s(self) -> float:
+        """Period of the shared Fourier grid in seconds."""
+        return self._period_s
+
     def _bins(self, terms: int) -> np.ndarray[tuple[int], np.dtype[np.intp]]:
         if type(terms) is not int or not 0 <= terms <= self._ranked.size:
             raise ValueError("Term count must fit below Nyquist")
