@@ -47,6 +47,8 @@ The output directory must be new or empty. A successful run writes:
 | File | Contents |
 | --- | --- |
 | `de442-epicycles.zip` | Per-target packed epicycle data and a manifest with SHA-256 hashes, coverage, and references |
+| `packages/<NAIF ID>-<object>/` | Self-contained ZIP for each target |
+| `packages/index.json` and `packages/README.md` | Searchable and human-readable package lists |
 | `benchmark.json` | Sampled position and velocity errors, join measurements, matched-size Chebyshev results, and scalar query timings |
 | `audit.json` | Source hash and inventory, code revision, dependencies, build profile, sampled-position checks, and output checksums |
 
@@ -78,3 +80,42 @@ print(earth.position_km)
 The runtime checks the per-target hashes and archive coverage. ET is
 TDB seconds since 2000-01-01 12:00:00 TDB. The source kernel is needed
 for fitting and independent verification.
+
+## Individual target packages
+
+Each ZIP uses the same `evm-segmented-v1` manifest and packed
+coefficient format as the combined archive. Its manifest identifies
+the primary target and lists all included objects. A package includes
+its target's reference chain so it can be queried offline. For example:
+
+```text
+packages/
+  index.json
+  README.md
+  10-sun/de442-10-sun.zip
+  399-earth/de442-399-earth.zip
+  301-moon/de442-301-moon.zip
+```
+
+| Download | Included models |
+| --- | --- |
+| Sun | Sun |
+| Earth | Earth center and Sun |
+| Moon | Moon center, Earth center, and Sun |
+
+The solar system barycenter is implicit as NAIF ID 0. Use the combined
+archive for queries that need targets from unrelated packages, such as
+Moon relative to Jupiter. Individual archives duplicate their shared
+reference models so each download works independently. The combined
+archive stores each model once.
+
+You can split an existing combined archive without a kernel download
+or a fit. Use a new destination directory.
+
+```sh
+uv run --locked python scripts/package_ephemeris.py de442-epicycles.zip --out packages
+```
+
+The index records each download's coverage, contents, byte count, and
+SHA-256. ZIP names include the dataset and target ID so they can be
+attached individually to the same release.

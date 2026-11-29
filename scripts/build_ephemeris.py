@@ -17,7 +17,6 @@ from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 from time import sleep
 from urllib.request import urlopen
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import spiceypy
 
@@ -35,6 +34,7 @@ from planet_full_span import (  # noqa: E402
 
 from evm.ephemeris import SPKSource  # noqa: E402
 from evm.runtime.segmented import FORMAT, SegmentedEphemeris  # noqa: E402
+from evm.serialization.packages import split_archive, write_zip  # noqa: E402
 
 URL = "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp"
 DE442_SHA256 = "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388"
@@ -153,25 +153,16 @@ def make_archive(path, kernel, coverage, objects, artifacts):
         "targets": targets,
     }
 
-    def member(archive, name, data):
-        entry = ZipInfo(name)
-        entry.compress_type = ZIP_DEFLATED
-        archive.writestr(entry, data)
-
     temporary = path.with_suffix(".partial")
     try:
-        with ZipFile(temporary, mode="w") as archive:
-            member(
-                archive,
-                "manifest.json",
-                json.dumps(manifest, sort_keys=True, allow_nan=False),
-            )
-            for row in targets:
-                member(
-                    archive,
-                    row["file"],
-                    (artifacts / f"{row['body_id']}.evs").read_bytes(),
-                )
+        write_zip(
+            temporary,
+            manifest,
+            (
+                (row["file"], (artifacts / f"{row['body_id']}.evs").read_bytes())
+                for row in targets
+            ),
+        )
         decoded = SegmentedEphemeris.from_zip(temporary)
         for body, _ in objects:
             for epoch in coverage:
@@ -330,7 +321,20 @@ def main():
                 audit["status"] = "failed_validation"
                 return 2
             archive_path = args.out / f"{kernel.stem}-epicycles.zip"
-            make_archive(archive_path, kernel_info, (start, stop), objects, artifacts)
+            with TemporaryDirectory(
+                dir=args.out, prefix=".evm-output-"
+            ) as staging_name:
+                staging = Path(staging_name)
+                combined = staging / archive_path.name
+                make_archive(combined, kernel_info, (start, stop), objects, artifacts)
+                packages = split_archive(combined, staging / "packages")
+                (staging / "packages").rename(args.out / "packages")
+                combined.rename(archive_path)
+            audit["packages"] = {
+                "index": "packages/index.json",
+                "count": len(packages["packages"]),
+                "index_sha256": sha256_file(args.out / "packages/index.json"),
+            }
             audit["archive"] = {
                 "file": archive_path.name,
                 "bytes": archive_path.stat().st_size,

@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 from evm.domain import EpicycleSystem
 from evm.runtime.segmented import ENTRY, FORMAT, HEADER, SegmentedEphemeris
+from evm.serialization.packages import split_archive
 from evm.serialization.periodic import pack_periodic
 
 ZERO = (0.0, 0.0, 0.0)
@@ -31,6 +32,7 @@ class SegmentedArchiveTest(unittest.TestCase):
             for body, reference, offsets in (
                 (10, 0, (20.0, 30.0)),
                 (399, 10, (3.0, 5.0)),
+                (301, 399, (7.0, 9.0)),
             ):
                 name = f"targets/{body}.evs"
                 data = files[name] = payload(offsets)
@@ -64,6 +66,29 @@ class SegmentedArchiveTest(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 ephemeris.state(399, 2.1)
+            output = Path(directory) / "packages"
+            split_archive(path, output)
+            index = json.loads((output / "index.json").read_text(encoding="utf-8"))
+            by_target = {row["primary"]["body_id"]: row for row in index["packages"]}
+            for target, included in (
+                (10, [10]),
+                (399, [399, 10]),
+                (301, [301, 399, 10]),
+            ):
+                row = by_target[target]
+                self.assertEqual(
+                    [member["body_id"] for member in row["contains"]], included
+                )
+                member = output / row["file"]
+                self.assertEqual(
+                    hashlib.sha256(member.read_bytes()).hexdigest(), row["sha256"]
+                )
+                self.assertEqual(
+                    SegmentedEphemeris.from_zip(member).state(target, 1.0),
+                    ephemeris.state(target, 1.0),
+                )
+            with self.assertRaises(FileExistsError):
+                split_archive(path, output)
             targets[0]["sha256"] = "0" * 64
             with ZipFile(path, "w") as archive:
                 archive.writestr("manifest.json", json.dumps(manifest))
