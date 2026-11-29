@@ -26,7 +26,7 @@ def payload(offsets):
 class SegmentedArchiveTest(unittest.TestCase):
     def test_reference_composition_boundaries_and_integrity(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "archive.zip"
+            path = Path(directory) / "de442-epicycles.zip"
             targets = []
             files = {}
             for body, reference, offsets in (
@@ -70,6 +70,7 @@ class SegmentedArchiveTest(unittest.TestCase):
             split_archive(path, output)
             index = json.loads((output / "index.json").read_text(encoding="utf-8"))
             by_target = {row["primary"]["body_id"]: row for row in index["packages"]}
+            self.assertEqual(index["file_extension"], ".evm")
             for target, included in (
                 (10, [10]),
                 (399, [399, 10]),
@@ -80,11 +81,12 @@ class SegmentedArchiveTest(unittest.TestCase):
                     [member["body_id"] for member in row["contains"]], included
                 )
                 member = output / row["file"]
+                self.assertEqual(member.name, f"de442-{target}-{target}.evm")
                 self.assertEqual(
                     hashlib.sha256(member.read_bytes()).hexdigest(), row["sha256"]
                 )
                 self.assertEqual(
-                    SegmentedEphemeris.from_zip(member).state(target, 1.0),
+                    SegmentedEphemeris.from_file(member).state(target, 1.0),
                     ephemeris.state(target, 1.0),
                 )
             with self.assertRaises(FileExistsError):

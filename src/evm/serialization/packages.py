@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from evm.runtime.segmented import SegmentedEphemeris
+from evm.runtime.segmented import FILE_EXTENSION, SegmentedEphemeris
 
 
 def write_zip(
@@ -42,7 +42,7 @@ def split_archive(source: Path, destination: Path) -> dict[str, object]:
     """Emit one self-contained ZIP per target and a searchable collection index."""
     if destination.exists():
         raise FileExistsError(f"Package destination already exists: {destination}")
-    combined = SegmentedEphemeris.from_zip(source)
+    combined = SegmentedEphemeris.from_file(source)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with (
         ZipFile(source) as original,
@@ -73,14 +73,14 @@ def split_archive(source: Path, destination: Path) -> dict[str, object]:
             identifier = f"{target}-{_slug(name)}"
             folder = staging / identifier
             folder.mkdir()
-            path = folder / f"{dataset}-{identifier}.zip"
+            path = folder / f"{dataset}-{identifier}{FILE_EXTENSION}"
             members = [{**rows[body], "file": f"targets/{body}.evs"} for body in chain]
             write_zip(
                 path,
                 {**manifest, "primary_body_id": target, "targets": members},
                 ((row["file"], payloads[row["body_id"]]) for row in members),
             )
-            package = SegmentedEphemeris.from_zip(path)
+            package = SegmentedEphemeris.from_file(path)
             for epoch in combined.valid_et_s:
                 if package.state(target, epoch) != combined.state(target, epoch):
                     raise ValueError(
@@ -108,12 +108,13 @@ def split_archive(source: Path, destination: Path) -> dict[str, object]:
             label = name.replace("|", "\\|").replace("\n", " ")
             references = references.replace("|", "\\|").replace("\n", " ")
             contents.append(
-                f"| {target} | {label} | {references} | [ZIP]({relative}) |"
+                f"| {target} | {label} | {references} | [EVM package]({relative}) |"
             )
 
         index: dict[str, object] = {
             "format": "evm-package-index-v1",
             "archive_format": manifest["format"],
+            "file_extension": FILE_EXTENSION,
             "frame": manifest["frame"],
             "time_scale": manifest["time_scale"],
             "valid_et_s": manifest["valid_et_s"],

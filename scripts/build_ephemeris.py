@@ -33,7 +33,11 @@ from planet_full_span import (  # noqa: E402
 )
 
 from evm.ephemeris import SPKSource  # noqa: E402
-from evm.runtime.segmented import FORMAT, SegmentedEphemeris  # noqa: E402
+from evm.runtime.segmented import (  # noqa: E402
+    FILE_EXTENSION,
+    FORMAT,
+    SegmentedEphemeris,
+)
 from evm.serialization.packages import split_archive, write_zip  # noqa: E402
 
 URL = "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp"
@@ -163,7 +167,7 @@ def make_archive(path, kernel, coverage, objects, artifacts):
                 for row in targets
             ),
         )
-        decoded = SegmentedEphemeris.from_zip(temporary)
+        decoded = SegmentedEphemeris.from_file(temporary)
         for body, _ in objects:
             for epoch in coverage:
                 decoded.state(body["body_id"], epoch, reference_id=body["reference_id"])
@@ -320,7 +324,7 @@ def main():
             ):
                 audit["status"] = "failed_validation"
                 return 2
-            archive_path = args.out / f"{kernel.stem}-epicycles.zip"
+            archive_path = args.out / f"{kernel.stem}{FILE_EXTENSION}"
             with TemporaryDirectory(
                 dir=args.out, prefix=".evm-output-"
             ) as staging_name:

@@ -16,7 +16,7 @@ Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The
 clone command selects the branch containing this README and the implementation.
 
 ```sh
-git clone --branch codex/per-target-ephemeris https://github.com/fielddynamics/evm.git
+git clone --branch codex/evm-file-extension https://github.com/fielddynamics/evm.git
 cd evm
 uv sync --locked --extra generation
 uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
@@ -163,7 +163,10 @@ shows how to generate, verify, and distribute a model-only archive.
 The full source kernel is downloaded into temporary storage, and the
 archive can be queried with the standard-library runtime.
 
-The build also writes one self-contained ZIP per target and an index
+The build also writes one self-contained `.evm` package per target and an index
 of package contents. An Earth download includes the Sun reference.
 A Moon download includes Earth and the Sun. The combined archive
 supports queries between any covered targets.
+
+The full DE442 dataset is named `de442.evm`. Individual downloads add
+the NAIF ID and object name, such as `de442-301-moon.evm`.

@@ -16,6 +16,7 @@ from evm.serialization.periodic import unpack_periodic
 HEADER = Struct("<4sId")
 ENTRY = Struct("<dI")
 FORMAT = "evm-segmented-v1"
+FILE_EXTENSION = ".evm"
 Piece = tuple[float, float, float, EpicycleSystem]
 
 
@@ -80,8 +81,8 @@ class SegmentedEphemeris:
         return self._start, self._stops[-1]
 
     @classmethod
-    def from_zip(cls, path: str | Path) -> "SegmentedEphemeris":
-        """Open an EVM data archive and verify each payload's listed SHA-256."""
+    def from_file(cls, path: str | Path) -> "SegmentedEphemeris":
+        """Open an EVM package and verify the manifest and payload hashes."""
         bodies = []
         segments = []
         with ZipFile(path) as bundle:
@@ -114,6 +115,11 @@ class SegmentedEphemeris:
         if list(ephemeris.valid_et_s) != manifest["valid_et_s"]:
             raise ValueError("Manifest coverage differs from the packed segment grid")
         return ephemeris
+
+    @classmethod
+    def from_zip(cls, path: str | Path) -> "SegmentedEphemeris":
+        """Open a ZIP-container package, including legacy .zip archives."""
+        return cls.from_file(path)
 
     def state(self, target_id: int, et_s: float, *, reference_id: int = 0) -> State:
         start, stop = self.valid_et_s
