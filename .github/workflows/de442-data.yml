@@ -6,7 +6,7 @@ on:
       mode:
         description: Inspect DE442 or build the DE442 or Saturn model archive
         type: choice
-        options: [inventory, full, saturn]
+        options: [inventory, full, saturn, saturn-full]
         default: inventory
 
 permissions:
@@ -34,6 +34,10 @@ jobs:
         env:
           EVM_BUILD_MODE: ${{ inputs.mode }}
         run: |
+          if [[ "$EVM_BUILD_MODE" == saturn-full ]]; then
+            uv run --locked --extra generation python scripts/build_saturn_full.py --out release-data
+            exit
+          fi
           if [[ "$EVM_BUILD_MODE" == saturn ]]; then
             uv run --locked --extra generation python scripts/build_saturn.py --out release-data
             exit

@@ -5,8 +5,14 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from evm.domain import EpicycleSystem
-from evm.runtime.segmented import ENTRY, FORMAT, HEADER, SegmentedEphemeris
+from evm.domain import Body, EpicycleSystem
+from evm.runtime.segmented import (
+    ENTRY,
+    FORMAT,
+    HEADER,
+    SegmentedEphemeris,
+    decode_segments,
+)
 from evm.serialization.packages import split_archive
 from evm.serialization.periodic import pack_periodic
 
@@ -24,6 +30,20 @@ def payload(offsets):
 
 
 class SegmentedArchiveTest(unittest.TestCase):
+    def test_independent_grids_use_common_coverage(self):
+        sun = decode_segments(payload((20.0, 30.0)))
+        moon = ((0.5, 1.5, 0.5, EpicycleSystem((4.0, 0.0, 0.0), ZERO, ())),)
+        model = SegmentedEphemeris(
+            [Body(10, "Sun", "body_center", 0), Body(301, "Moon", "body_center", 10)],
+            [sun, moon],
+        )
+        self.assertEqual(model.valid_et_s, (0.5, 1.5))
+        self.assertEqual(model.state(301, 0.5).position_km, (24.0, 0.0, 0.0))
+        self.assertEqual(model.state(301, 1.0).position_km, (34.0, 0.0, 0.0))
+        self.assertEqual(model.state(301, 1.5).position_km, (34.0, 0.0, 0.0))
+        with self.assertRaises(ValueError):
+            model.state(301, 1.6)
+
     def test_reference_composition_boundaries_and_integrity(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "de442-epicycles.zip"

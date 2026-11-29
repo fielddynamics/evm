@@ -46,7 +46,7 @@ def decode_segments(payload: bytes) -> tuple[Piece, ...]:
 
 
 class SegmentedEphemeris:
-    """Evaluate a shared segment grid and resolve the archive's reference graph."""
+    """Evaluate packed segment grids and resolve the archive’s reference graph."""
 
     def __init__(self, bodies: list[Body], segments: list[tuple[Piece, ...]]) -> None:
         if (
@@ -55,30 +55,35 @@ class SegmentedEphemeris:
             or any(not pieces for pieces in segments)
         ):
             raise ValueError("Expected one nonempty segment bundle per body")
-        self._start = segments[0][0][0]
-        self._stops = tuple(piece[1] for piece in segments[0])
-        if any(
-            pieces[0][0] != self._start or tuple(p[1] for p in pieces) != self._stops
-            for pieces in segments
-        ):
-            raise ValueError("Archive bodies must share a segment grid")
+        self._start = max(pieces[0][0] for pieces in segments)
+        self._stop = min(pieces[-1][1] for pieces in segments)
+        if self._start > self._stop:
+            raise ValueError("Archive bodies have no common coverage")
+        self._stops = tuple(tuple(piece[1] for piece in pieces) for pieces in segments)
         self._bodies = tuple(bodies)
         self._segments = tuple(segments)
 
         @lru_cache(maxsize=8)
-        def graph(index: int) -> Ephemeris:
+        def graph(indices: tuple[int, ...]) -> Ephemeris:
             models = []
-            for body, pieces in zip(self._bodies, self._segments, strict=True):
+            for body, pieces, index in zip(
+                self._bodies, self._segments, indices, strict=True
+            ):
                 start, stop, epoch, system = pieces[index]
                 models.append(BodyModel(body, epoch, (start, stop), system))
             return Ephemeris(models)
 
         self._graph = graph
-        self._graph(0)  # Validate target IDs and references when opening the archive.
+        self._graph(self._indices(self._start))
 
     @property
     def valid_et_s(self) -> tuple[float, float]:
-        return self._start, self._stops[-1]
+        return self._start, self._stop
+
+    def _indices(self, et_s: float) -> tuple[int, ...]:
+        return tuple(
+            min(bisect_right(stops, et_s), len(stops) - 1) for stops in self._stops
+        )
 
     @classmethod
     def from_file(cls, path: str | Path) -> "SegmentedEphemeris":
@@ -125,5 +130,6 @@ class SegmentedEphemeris:
         start, stop = self.valid_et_s
         if not isfinite(et_s) or not start <= et_s <= stop:
             raise ValueError(f"ET {et_s} outside archive coverage [{start}, {stop}]")
-        index = min(bisect_right(self._stops, et_s), len(self._stops) - 1)
-        return self._graph(index).state(target_id, et_s, reference_id=reference_id)
+        return self._graph(self._indices(et_s)).state(
+            target_id, et_s, reference_id=reference_id
+        )

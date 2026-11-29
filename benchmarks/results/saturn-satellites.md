@@ -64,3 +64,20 @@ print(model.state(606, et_s=788961600.0, reference_id=699).position_km)
 The build emits a package index and an audit with the kernel hashes and
 load order. Names come from the kernels' NAIF mappings or CSPICE.
 The builder uses numeric IDs for any targets without a name mapping.
+
+## Full-span release packages
+
+Use the full-span builder for separately dated packages from the same
+six satellite kernels and the full DE442 planetary kernel.
+
+```sh
+OPENBLAS_NUM_THREADS=1 uv run --locked --extra generation   python scripts/build_saturn_full.py --out saturn-full
+```
+
+The builder fits each moon over its source coverage and records the
+actual dates in its archive and generated catalogue. The Sun, Saturn
+system barycenter, and Saturn center can have their own segment grids
+inside that archive. Use `--kernel-dir` to reuse verified local BSPs,
+or `--target 606` to build just Titan. The output includes a README,
+JSON index, audit, and named packages such as `saturn-606-titan.evm`.
+Failed targets are listed in the audit and cause a nonzero exit.
