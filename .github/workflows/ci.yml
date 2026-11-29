@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - uses: astral-sh/setup-uv@v7
-      - run: uv sync --locked --python ${{ matrix.python-version }}
-      - run: uv run --locked ruff check .
-      - run: uv run --locked ruff format --check .
-      - run: uv run --locked mypy
-      - run: uv run --locked python -m unittest discover -s tests
+      - run: uv sync --locked --extra generation --python ${{ matrix.python-version }}
+      - run: uv run --locked --extra generation ruff check .
+      - run: uv run --locked --extra generation ruff format --check .
+      - run: uv run --locked --extra generation mypy
+      - run: uv run --locked --extra generation python -m unittest discover -s tests

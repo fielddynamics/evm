@@ -6,16 +6,17 @@ accuracy, compression goals, and work packages.
 
 This foundation defines the [body catalogue](config/bodies.json),
 [release schemas](schemas/), and [architecture decisions](docs/decisions/).
-Kernel inspection and coefficient generation are pending.
+The [kernel verification report](docs/architecture/de442s-source.md) records
+source coverage and the CSPICE comparison. Coefficient generation is pending.
 
 ## Development
 
 Install Python 3.11 or higher and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv sync --locked
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked mypy
-uv run --locked python -m unittest discover -s tests
+uv sync --locked --extra generation
+uv run --locked --extra generation ruff check .
+uv run --locked --extra generation ruff format --check .
+uv run --locked --extra generation mypy
+uv run --locked --extra generation python -m unittest discover -s tests
 ```

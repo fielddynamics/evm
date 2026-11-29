@@ -9,12 +9,23 @@ description = "Epicycle Ephemeris Engine"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+generation = [
+    "jplephem==2.24",
+    "numpy==2.4.6",
+    "spiceypy==8.0.2",
+]
+
 [dependency-groups]
 dev = ["jsonschema==4.25.1", "mypy==1.18.2", "ruff==0.14.4"]
 
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
