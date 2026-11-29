@@ -64,7 +64,7 @@ def main():
     caps = args.caps or (
         [64, 128, 192, 208, 216, 224, 240, 256]
         if args.fourier_extension
-        else [8, 16, 32, 64]
+        else [8, 16, 32, 64, 128]
     )
     if min(caps) < 1 or max(caps) > (train.size - 2) // 2:
         parser.error("caps must be positive and identifiable on the training grid")

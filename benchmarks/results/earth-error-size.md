@@ -1,8 +1,10 @@
 # Earth–Sun error versus coefficient size
 
-This experiment fits Earth center relative to Sun center in J2000 over
-ET 0–126,230,400 TDB seconds using the repository DE442s kernel. The
-local budget is 0.4 km. Each size is the actual compact JSON byte count for
+This experiment fits Earth center relative to Sun center in J2000 from
+2000-01-01 12:00 to 2004-01-01 12:00 TDB (ET 0–126,230,400 seconds).
+The source kernel covers 1849-12-26 through 2150-01-22 TDB. That
+coverage is the available source interval. The error measurements here
+apply to the four-year fitted arc. The local budget is 0.4 km. Each size is the actual compact JSON byte count for
 the epoch and epicycle coefficients. Every selection score uses the same
 512 jittered epochs. The winning fit from each sweep is checked on another
 4,096 jittered epochs drawn independently after selection.
@@ -26,10 +28,20 @@ The genetic search uses 12 generations, population 16, and seed 442.
 | 32 | Genetic | 32 | 5,947 | 20.587 | 11.526 |
 | 64 | Greedy | 55 | 10,147 | 17.291 | 10.719 |
 | 64 | Genetic | 57 | 10,498 | 16.592 | 10.744 |
+| 128 | Greedy | 55 | 10,147 | 17.291 | 10.719 |
+| 128 | Genetic | 60 | 11,063 | 16.670 | 10.745 |
 
-The best selection result was the 64-term-cap genetic
-fit. Its final grid maximum was **16.602 km**
-and its final RMS was **10.750 km**.
+The 64-term sweep winner measured **16.602 km**
+maximum error on the final grid. The separate 128-term-cap run used the
+same training, selection, and final epochs. Its winning fit was
+genetic with 60 active terms
+and measured **16.725 km** on that final grid.
+
+The 64-term-cap genetic fit still had the lowest sparse selection and
+final-grid errors. The greedy fit retained the same 55 terms at either
+cap. These outcomes describe this frequency band, candidate search,
+and conditioning threshold. They do not establish a minimum term
+count for the orbit.
 
 ## Fixed Fourier basis with denser training
 
