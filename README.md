@@ -1,120 +1,157 @@
 # EVM · Epicycle Ephemeris Engine
 
-EVM aims to compile JPL DE442s trajectories into compact epicycle models for
-offline evaluation. See the [project plan](PROJECT_PLAN.md) for the target
-accuracy, compression goals, and work packages.
+EVM fits compact Fourier models to JPL’s DE442s ephemeris. A model describes
+an object’s position as a sum of repeating motions called *epicycles*. Once
+you have the coefficients, the Python runtime can calculate position,
+velocity, and acceleration offline.
 
-This foundation defines the [body catalogue](config/bodies.json),
-[release schemas](schemas/), and [architecture decisions](docs/decisions/).
-The [kernel verification report](docs/architecture/de442s-source.md) records
-source coverage and the CSPICE comparison. Coefficient generation is pending.
+The full-span benchmark covers **all 14 target IDs in DE442s**
+from **1849-12-26 through 2150-01-22 TDB**. On 29,469 shared test epochs, its
+worst sampled position error was **0.828 m** for local queries and
+**1.247 m** across all tested reference pairs. [Full benchmark](benchmarks/results/full-state-benchmark.md)
+
+## Quick start
+
+Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The
+clone command selects the branch containing this README and the implementation.
+
+```sh
+git clone --branch codex/readme https://github.com/fielddynamics/evm.git
+cd evm
+uv sync --locked --extra generation
+uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
+```
+
+The inspect command prints the source kernel’s SHA-256 and SPK segment
+inventory. To try the offline evaluator immediately, run the example
+below from the repository root. It uses a synthetic ellipse with known
+coefficients.
+
+```sh
+uv run --locked python - <<'PYTHON'
+from math import tau
+
+from evm.domain import Body, Epicycle, EpicycleSystem
+from evm.runtime import BodyModel, Ephemeris
+
+zero = (0.0, 0.0, 0.0)
+model = BodyModel(
+    Body(1, "Demo ellipse", "body_center", 0),
+    epoch_et_s=0.0,
+    valid_et_s=(0.0, 8.0),
+    system=EpicycleSystem(
+        offset_km=(3.0, 0.0, 0.0),
+        drift_km_per_s=zero,
+        epicycles=(Epicycle(tau / 8, (2.0, 0.0, 0.0), (0.0, 1.0, 0.0)),),
+    ),
+)
+state = Ephemeris([model]).state(1, et_s=2.0)
+print(tuple(round(value, 6) for value in state.position_km))
+# (3.0, 1.0, 0.0)
+PYTHON
+```
+
+The runtime accepts version 1.0 body JSON files loaded
+with `Ephemeris.from_files(paths)`. Supply the queried objects and their
+reference chains. The solar system barycenter is implicit as NAIF ID 0.
+The CLI currently exposes kernel inspection. The packed full-span bundles
+are generated and read by the benchmark scripts.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["JPL DE442s kernel"] --> B["Sample relative XYZ positions"]
+    B --> C["Smooth the periodic extension"]
+    C --> D["Run an FFT on X, Y, and Z"]
+    D --> E["Keep and pack selected frequency bins"]
+    E --> F["Evaluate at a requested epoch"]
+    F --> G["Check against independent DE442s samples"]
+    A --> G
+```
+
+Each selected frequency contributes a cosine vector and a sine vector.
+Together they trace an ellipse, as shown in the synthetic example below.
+The runtime adds these vectors at the requested time and differentiates
+the same series to get velocity and acceleration. The full-span
+benchmark fits pieces of the trajectory and measures discontinuities at
+their joins. [Step-by-step Fourier guide](docs/mathematics/fourier-guide.md)
+
+![Eight samples of two coordinate waves, alongside the matching points on an ellipse.](docs/mathematics/figures/one-harmonic.png)
+
+## Time and reference frames
+
+A query takes **ET**, in TDB seconds since **2000-01-01 12:00:00 TDB**
+(JD 2451545.0 TDB). Use `et_s=0.0` for that instant. Calendar or UTC
+timestamps need conversion to TDB before calling the runtime.
+
+States use geometric J2000 axes. Position is in km, velocity in km/s,
+and acceleration in km/s². Query times can fall between training
+samples. The runtime checks each model’s validity interval and
+combines the local vectors along the reference graph.
+
+```mermaid
+flowchart LR
+    A["Solar system barycenter · 0"] -->|"Sun relative to barycenter"| B["Sun · 10"]
+    B -->|"Earth relative to Sun"| C["Earth center · 399"]
+    C -->|"Moon relative to Earth"| D["Moon center · 301"]
+    B -->|"Jupiter relative to Sun"| E["Jupiter system barycenter · 5"]
+```
+
+Adding the three vectors along the Moon’s chain gives the Moon’s state
+relative to the solar system barycenter. Mercury, Venus, and Earth have
+body-center targets. Mars through Neptune and Pluto are represented by
+their system barycenters in DE442s. [Target inventory](benchmarks/results/de442s-all-targets.md)
+
+## Benchmark results
+
+All 14 targets were evaluated at **29,469 shared epochs**, including
+the kernel endpoints and probes around the segment joins. Chebyshev
+refits competed under the corresponding Fourier byte caps.
+
+| Metric | Packed Fourier | Chebyshev SPK refit |
+| --- | ---: | ---: |
+| Worst local sampled position error | **0.828 m** | 3.77 km |
+| Worst sampled position error relative to the solar system barycenter | **1.113 m** | 3.92 km |
+| Worst sampled position error across all reference pairs | **1.247 m** | 6.88 km |
+| Worst sampled velocity error across all reference pairs | **0.0718 mm/s** | 741.9 mm/s |
+| Total raw size | 10.29 MB | 10.16 MB |
+| Median scalar query time | 1.84 ms | **11.5 µs** |
+
+The **32.67 MB** exact shared SPK subset reproduced the original kernel
+bit-for-bit on the sampled local and barycentric queries. The largest
+Fourier position jump at a join was **0.681 m**. The largest velocity jump
+was **0.0495 mm/s**. The error figures describe agreement with DE442s at
+the tested dates. The timing compares the current Python runtime, which
+also computes acceleration, with CSPICE position-and-velocity queries.
+[Full benchmark and machine-readable results](benchmarks/results/full-state-benchmark.md)
+
+## Reproduce the full comparison
+
+Generation is more computationally intensive than evaluation. These
+commands generate the 14 packed bundles and matching Chebyshev SPKs in
+a temporary directory, then run the state benchmark against them.
+
+```sh
+fit_dir="$(mktemp -d)"
+OPENBLAS_NUM_THREADS=1 uv run --locked --extra generation \
+  python benchmarks/scripts/planet_full_span.py --all-targets --artifacts "$fit_dir"
+OPENBLAS_NUM_THREADS=1 uv run --locked --extra generation \
+  python benchmarks/scripts/full_state_benchmark.py --artifacts "$fit_dir"
+```
+
+## Project links
+
+- [Project plan](PROJECT_PLAN.md)
+- [Body catalogue](config/bodies.json) and [release schemas](schemas/)
+- [Source kernel verification](docs/architecture/de442s-source.md) and [architecture decisions](docs/decisions/)
+- [Fourier guide](docs/mathematics/fourier-guide.md) and [benchmark reports](benchmarks/results/)
 
 ## Development
 
-Install Python 3.11 or higher and [uv](https://docs.astral.sh/uv/).
-
 ```sh
-uv sync --locked --extra generation
 uv run --locked --extra generation ruff check .
 uv run --locked --extra generation ruff format --check .
 uv run --locked --extra generation mypy
 uv run --locked --extra generation python -m unittest discover -s tests
 ```
-
-## Offline runtime
-
-Install EVM without extras to evaluate version 1.0 body files using the
-standard library. The runtime needs the target and reference models, including
-their ancestors. The solar system barycenter is implicit as NAIF ID 0.
-
-```python
-from evm.runtime import Ephemeris
-
-ephemeris = Ephemeris.from_files(["sun.json", "earth.json", "moon.json"])
-moon_from_earth = ephemeris.state(301, et_s=0.0, reference_id=399)
-print(moon_from_earth.position_km)
-```
-
-Supply ET as TDB seconds since JD 2451545.0 TDB. The sample query requires
-files that cover that epoch. Each query returns position in km, velocity in
-km/s, and acceleration in km/s², all in J2000 axes. Coverage includes both
-endpoints and is checked across both reference chains. The decoder validates
-the fields required for evaluation. Release metadata and manifest hash
-verification belong to the publication workflow.
-
-## Baseline fitting
-
-With the generation extra installed, use `evm.discovery.fit_baseline` with
-uniformly spaced ET seconds and an `(n, 3)` array of geometric positions in
-kilometers. The fitter starts with an offset and drift, ranks candidate
-frequencies by joint XYZ power on the residual, and refines the fitted
-frequencies continuously below Nyquist. For irregular epochs with known
-frequencies, use `evm.optimization.FitProblem.fit`.
-
-```python
-import numpy as np
-
-from evm.discovery import fit_baseline
-from evm.ephemeris import SPKSource
-
-epochs = np.linspace(0, 4 * 365.25 * 86400, 257)
-with SPKSource("de442s.bsp") as source:
-    earth_km = source.states(399, 10, epochs)[:, :3]
-fit = fit_baseline(epochs, earth_km, max_terms=2)
-print(fit.sampled_max_km)
-```
-
-The returned coefficients are provisional and the metrics describe training
-samples. In a four-year Earth–Sun smoke test, two terms gave a training RMS
-of 17,069 km and a maximum error of 30,321 km on 256 separate jittered epochs.
-This baseline is a starting point for optimization. Release accuracy has
-yet to be demonstrated.
-
-## Genetic fitting
-
-`evm.genetics.optimize` takes a uniform training grid, a separate selection
-grid, and a `SearchConfig` with angular frequency bounds, a term budget, and
-a sampled maximum error budget. It returns the best candidate, the
-size–error frontier, and the best score after each generation. The size
-metric counts the actual compact coefficient JSON bytes.
-
-Set `checkpoint=Path(...)` to save after each generation. Resume with
-`resume=True`, the same data, configuration and provenance, and a larger
-total `generations` budget. Set `workers` for bounded parallel candidate
-evaluation. The [Earth–Sun ablation](benchmarks/results/evm-005-earth-ablation.md)
-includes a reproducible comparison and its measured errors.
-
-The [Earth–Sun size sweep](benchmarks/results/earth-error-size.md) compares
-larger greedy and genetic fits and tests a fixed Fourier basis against a
-separate final grid.
-
-The [30-year Earth–Sun benchmark](benchmarks/results/earth-30-year.md)
-uses a smooth periodic continuation and evaluates one model across
-2000–2030 TDB with the existing runtime.
-
-The [maximum-error comparison](benchmarks/results/earth-accuracy.md)
-benchmarks Fourier and Chebyshev fits under common byte caps. The packed
-Fourier codec stores the shared period once and preserves float64
-coefficients.
-
-The [full-span Earth–Sun comparison](benchmarks/results/earth-full-span.md)
-covers the entire DE442s interval and checks packed Fourier and Chebyshev
-SPK fits at three common byte caps.
-
-The [eight-planet benchmark](benchmarks/results/planet-full-span.md)
-compares all catalogue planets against matched-size Chebyshev refits
-and exact DE442s subsets over the full kernel interval.
-
-The [full DE442s inventory benchmark](benchmarks/results/de442s-all-targets.md)
-adds the Sun, Moon, Pluto system barycenter, and three inner-planet
-barycenters. Use `--all-targets` to benchmark all 14 target IDs.
-
-The [full state benchmark](benchmarks/results/full-state-benchmark.md)
-reports composed positions, velocities, join discontinuities, and scalar
-query timings for all 14 DE442s targets.
-
-## How the Fourier fit works
-
-The [illustrated Fourier guide](docs/mathematics/fourier-guide.md)
-walks through sampling, the FFT, epicycle coefficients, packing, and
-validation with an eight-sample worked example.
