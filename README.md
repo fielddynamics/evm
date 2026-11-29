@@ -69,3 +69,17 @@ samples. In a four-year Earth–Sun smoke test, two terms gave a training RMS
 of 17,069 km and a maximum error of 30,321 km on 256 separate jittered epochs.
 This baseline is a starting point for optimization. Release accuracy has
 yet to be demonstrated.
+
+## Genetic fitting
+
+`evm.genetics.optimize` takes a uniform training grid, a separate selection
+grid, and a `SearchConfig` with angular frequency bounds, a term budget, and
+a sampled maximum error budget. It returns the best candidate, the
+size–error frontier, and the best score after each generation. The size
+metric counts the actual compact coefficient JSON bytes.
+
+Set `checkpoint=Path(...)` to save after each generation. Resume with
+`resume=True`, the same data, configuration and provenance, and a larger
+total `generations` budget. Set `workers` for bounded parallel candidate
+evaluation. The [Earth–Sun ablation](benchmarks/results/evm-005-earth-ablation.md)
+includes a reproducible comparison and its measured errors.

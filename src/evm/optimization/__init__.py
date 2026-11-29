@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+from scipy.optimize import least_squares  # type: ignore[import-untyped]
 
 from evm.domain import Epicycle, EpicycleSystem, Vector3
 
@@ -81,6 +82,33 @@ class FitProblem:
         coefficients /= norms[:, None]
         residual = self._positions - design @ coefficients
         return coefficients, residual, float(singular_values[0] / singular_values[-1])
+
+    def refine_scaled(
+        self, seed: FloatArray, lower: float, upper: float, *, max_evaluations: int = 80
+    ) -> FloatArray:
+        """Refine a fixed-size seed by minimizing the projected training residual."""
+        _, initial, _ = self.project(seed)
+        scale = float(np.linalg.norm(initial))
+        if not seed.size or scale == 0:
+            return seed
+
+        def objective(trial: FloatArray) -> FloatArray:
+            try:
+                return self.project(np.sort(trial))[1].ravel() / scale
+            except ValueError:
+                return np.full(initial.size, 10.0)
+
+        result = least_squares(
+            objective,
+            seed,
+            bounds=(lower, upper),
+            max_nfev=max_evaluations,
+            ftol=1e-11,
+            xtol=1e-11,
+            gtol=1e-11,
+        )
+        refined = np.sort(result.x)
+        return refined if np.linalg.norm(objective(refined)) < 1 else seed
 
     def fit(self, frequencies_rad_per_s: ArrayLike) -> FitResult:
         """Fit linear coefficients for a sorted sequence of angular frequencies."""
