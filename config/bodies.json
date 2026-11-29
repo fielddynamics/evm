@@ -1,0 +1,87 @@
+{
+  "root_id": 0,
+  "frame": "J2000",
+  "time_scale": "TDB",
+  "bodies": [
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "reference_id": 0,
+      "target_kind": "body_center",
+      "file": "sun.json",
+      "local_max_km": 0.2
+    },
+    {
+      "body_id": 199,
+      "name": "Mercury",
+      "reference_id": 10,
+      "target_kind": "body_center",
+      "file": "mercury.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 299,
+      "name": "Venus",
+      "reference_id": 10,
+      "target_kind": "body_center",
+      "file": "venus.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 399,
+      "name": "Earth",
+      "reference_id": 10,
+      "target_kind": "body_center",
+      "file": "earth.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 4,
+      "name": "Mars",
+      "reference_id": 10,
+      "target_kind": "system_barycenter",
+      "file": "mars.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 5,
+      "name": "Jupiter",
+      "reference_id": 10,
+      "target_kind": "system_barycenter",
+      "file": "jupiter.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 6,
+      "name": "Saturn",
+      "reference_id": 10,
+      "target_kind": "system_barycenter",
+      "file": "saturn.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 7,
+      "name": "Uranus",
+      "reference_id": 10,
+      "target_kind": "system_barycenter",
+      "file": "uranus.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 8,
+      "name": "Neptune",
+      "reference_id": 10,
+      "target_kind": "system_barycenter",
+      "file": "neptune.json",
+      "local_max_km": 0.4
+    },
+    {
+      "body_id": 301,
+      "name": "Moon",
+      "reference_id": 399,
+      "target_kind": "body_center",
+      "file": "moon.json",
+      "local_max_km": 0.4
+    }
+  ]
+}

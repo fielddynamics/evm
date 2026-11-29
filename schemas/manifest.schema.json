@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EVM release manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "frame": {
+      "const": "J2000"
+    },
+    "time_scale": {
+      "const": "TDB"
+    },
+    "kernel": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "valid_et_s": {
+      "$ref": "#/$defs/interval"
+    },
+    "bodies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/body_entry"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "frame",
+    "time_scale",
+    "kernel",
+    "valid_et_s",
+    "bodies"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "interval": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "body_entry": {
+      "type": "object",
+      "properties": {
+        "body_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*\\.json$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valid_et_s": {
+          "$ref": "#/$defs/interval"
+        }
+      },
+      "required": [
+        "body_id",
+        "file",
+        "sha256",
+        "bytes",
+        "valid_et_s"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
