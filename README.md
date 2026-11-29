@@ -112,3 +112,9 @@ barycenters. Use `--all-targets` to benchmark all 14 target IDs.
 The [full state benchmark](benchmarks/results/full-state-benchmark.md)
 reports composed positions, velocities, join discontinuities, and scalar
 query timings for all 14 DE442s targets.
+
+## How the Fourier fit works
+
+The [illustrated Fourier guide](docs/mathematics/fourier-guide.md)
+walks through sampling, the FFT, epicycle coefficients, packing, and
+validation with an eight-sample worked example.
