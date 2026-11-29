@@ -81,3 +81,11 @@ inside that archive. Use `--kernel-dir` to reuse verified local BSPs,
 or `--target 606` to build just Titan. The output includes a README,
 JSON index, audit, and named packages such as `saturn-606-titan.evm`.
 Failed targets are listed in the audit and cause a nonzero exit.
+
+The full-source builder follows each moon's native reference, which is
+usually the Saturn system barycenter. It includes Saturn's center when
+the Saturn model covers the moon's entire span. For moons whose source
+records begin before Saturn-center coverage, the package keeps the
+moon’s full span with the system barycenter and Sun as references.
+See the [download catalogue](https://github.com/fielddynamics/evm/tree/data/saturn-evm-v1)
+for the exact contents and dates of each file.

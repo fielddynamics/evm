@@ -25,7 +25,7 @@ from full_state_benchmark import cspice_states, piece_states
 
 from evm.discovery.periodic import PeriodicFit
 from evm.ephemeris import CoverageError, SPKSource
-from evm.runtime.segmented import FORMAT, SegmentedEphemeris
+from evm.runtime.segmented import FORMAT, SegmentedEphemeris, decode_segments
 from evm.serialization.packages import write_zip
 from evm.serialization.periodic import pack_periodic, unpack_periodic
 
@@ -170,8 +170,10 @@ def make_package(output, target, names, refs, models, source_info, interval):
     chain = [target]
     while refs[chain[-1]]:
         chain.append(refs[chain[-1]])
-    if 699 not in chain:
-        chain.append(699)
+    if target not in ANCHORS and 699 not in chain:
+        center = decode_segments(models[699])
+        if center[0][0] <= interval[0] and interval[1] <= center[-1][1]:
+            chain.append(699)
     slug = re.sub(r"[^a-z0-9]+", "-", names[target].lower()).strip("-")
     path = output / f"saturn-{target}-{slug}.evm"
     members = []
@@ -298,13 +300,23 @@ def run(args, scratch, audit):
         audit["requested_moon_ids"] = sorted(requested)
         sun_span, sat_bary_span = (bounds(target, [planet]) for target in (10, 6))
         sat_center_span = bounds(699, satellites)
-        anchor_start = max(
-            span[0] for span in (sun_span, sat_bary_span, sat_center_span)
-        )
-        anchor_stop = min(
-            span[1] for span in (sun_span, sat_bary_span, sat_center_span)
-        )
+        planet_start = max(sun_span[0], sat_bary_span[0])
+        planet_stop = min(sun_span[1], sat_bary_span[1])
+        moon_spans = {target: bounds(target, satellites) for target in catalogue}
+        shortest_start = min(span[0] for span in moon_spans.values())
+        latest_stop = max(span[1] for span in moon_spans.values())
+        anchor_start = max(planet_start, min(shortest_start, sat_center_span[0]))
+        anchor_stop = min(planet_stop, max(latest_stop, sat_center_span[1]))
+        anchor_spans = {
+            10: (anchor_start, anchor_stop),
+            6: (anchor_start, anchor_stop),
+            699: (
+                max(anchor_start, sat_center_span[0]),
+                min(anchor_stop, sat_center_span[1]),
+            ),
+        }
         models = {}
+        reference_metrics = {}
         for target, reference in ANCHORS.items():
             reader = readers["sat441.bsp"] if target == 699 else readers[planet.name]
 
@@ -315,18 +327,35 @@ def run(args, scratch, audit):
                     return cspice_states(body, center, epochs)[..., :3]
 
             models[target], metrics = fit_target(
-                target, reference, anchor_start, anchor_stop, positions
+                target, reference, *anchor_spans[target], positions
             )
+            reference_metrics[target] = metrics
             print(
                 f"Reference {target} fitted in {metrics['pieces']} pieces", flush=True
             )
 
-        packages = []
+        packages = [
+            {
+                **make_package(
+                    args.out,
+                    target,
+                    names,
+                    refs,
+                    models,
+                    source_info,
+                    anchor_spans[target],
+                ),
+                **reference_metrics[target],
+            }
+            for target in ANCHORS
+        ]
+        write_index(args.out, packages, len(catalogue))
         audit["failed_targets"] = {}
         for target in sorted(requested):
             try:
-                start, stop = bounds(target, satellites)
-                if start < anchor_start or stop > anchor_stop:
+                start, stop = moon_spans[target]
+                reference_start, reference_stop = anchor_spans[refs[target]]
+                if start < reference_start or stop > reference_stop:
                     raise ValueError(
                         "Moon coverage exceeds the common Saturn reference coverage"
                     )

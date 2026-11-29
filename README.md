@@ -178,3 +178,7 @@ for Titan and the other Saturnian moon targets.
 The full-span Saturn builder packages each moon over its own source
 coverage. It generates a catalogue with TDB dates, included reference
 models, measured position errors, and SHA-256 checksums.
+
+Browse the [Saturn download catalogue](https://github.com/fielddynamics/evm/tree/data/saturn-evm-v1)
+for individual full-source packages. Each entry lists covered dates,
+included bodies, accuracy measurements, and a checksum.
