@@ -87,3 +87,7 @@ includes a reproducible comparison and its measured errors.
 The [Earth–Sun size sweep](benchmarks/results/earth-error-size.md) compares
 larger greedy and genetic fits and tests a fixed Fourier basis against a
 separate final grid.
+
+The [30-year Earth–Sun benchmark](benchmarks/results/earth-30-year.md)
+uses a smooth periodic continuation and evaluates one model across
+2000–2030 TDB with the existing runtime.

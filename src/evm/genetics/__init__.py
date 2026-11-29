@@ -11,11 +11,13 @@ from importlib.metadata import version
 from pathlib import Path
 from random import Random
 from tempfile import NamedTemporaryFile
+from typing import Protocol
 
 import numpy as np
 from numpy.typing import ArrayLike
 
 from evm.discovery import fft_seeds, fit_baseline
+from evm.domain import EpicycleSystem
 from evm.optimization import FitProblem, FitResult, FloatArray, IllConditionedFit
 
 Genome = tuple[float, ...]
@@ -56,7 +58,15 @@ class SearchResult:
     history: tuple[Score, ...]
 
 
-def encode_coefficients(fit: FitResult) -> bytes:
+class Coefficients(Protocol):
+    @property
+    def epoch_et_s(self) -> float: ...
+
+    @property
+    def system(self) -> EpicycleSystem: ...
+
+
+def encode_coefficients(fit: Coefficients) -> bytes:
     """Canonical compact JSON for the coefficient payload used in scoring."""
     return json.dumps(
         {"epoch_et_s": fit.epoch_et_s, "epicycle_system": asdict(fit.system)},
