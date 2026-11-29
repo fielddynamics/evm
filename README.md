@@ -108,3 +108,7 @@ and exact DE442s subsets over the full kernel interval.
 The [full DE442s inventory benchmark](benchmarks/results/de442s-all-targets.md)
 adds the Sun, Moon, Pluto system barycenter, and three inner-planet
 barycenters. Use `--all-targets` to benchmark all 14 target IDs.
+
+The [full state benchmark](benchmarks/results/full-state-benchmark.md)
+reports composed positions, velocities, join discontinuities, and scalar
+query timings for all 14 DE442s targets.

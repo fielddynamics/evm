@@ -101,7 +101,9 @@ SELECTION_GOAL_KM = 0.001
 LARGER_TERM_COUNTS = (*TERM_COUNTS, 3584, 4096, 5120, 6144, 8192)
 
 
-def compare(source, kernel, body, start, stop, directory, maximum_bytes):
+def compare(
+    source, kernel, body, start, stop, directory, maximum_bytes, artifacts=None
+):
     target = body["body_id"]
     reference = body["reference_id"]
     if target in (1, 2, 3, 199, 299, 399, 301):
@@ -188,7 +190,7 @@ def compare(source, kernel, body, start, stop, directory, maximum_bytes):
     exact = directory / "exact.bsp"
     extract_subset(kernel, exact, start, stop, LINKS_BY_TARGET[target])
     exact_positions = cspice_positions(exact, final, target, reference)
-    return {
+    result = {
         "name": body["name"],
         "naif_id": target,
         "reference_id": reference,
@@ -208,6 +210,19 @@ def compare(source, kernel, body, start, stop, directory, maximum_bytes):
         },
     }
 
+    if artifacts is not None:
+        (artifacts / f"{target}.evs").write_bytes(winner[1])
+        (artifacts / f"{target}.bsp").write_bytes(cheb_payload)
+        metadata = {
+            **result,
+            "kernel_sha256": source.sha256(),
+            "valid_et_s": [start, stop],
+        }
+        (artifacts / f"{target}.json").write_text(
+            json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+        )
+    return result
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -226,7 +241,12 @@ def main():
         "--all-targets", action="store_true", help="Benchmark all fourteen target IDs"
     )
     parser.add_argument("--max-bytes-per-target", type=int, default=BYTE_CAPS[1])
+    parser.add_argument(
+        "--artifacts", type=Path, help="Save selected packed bundles, SPKs and metadata"
+    )
     args = parser.parse_args()
+    if args.artifacts is not None:
+        args.artifacts.mkdir(parents=True, exist_ok=True)
     kernel = args.kernel.resolve()
     requested = args.target or (
         (*PLANETS, *REMAINING)
@@ -267,6 +287,7 @@ def main():
                         stop,
                         Path(target_work),
                         args.max_bytes_per_target,
+                        args.artifacts,
                     )
                 )
         shared = directory / "shared.bsp"
