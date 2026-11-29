@@ -55,10 +55,10 @@ def sha256_file(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def download(path):
+def download(path, url=URL):
     for attempt in range(3):
         try:
-            with urlopen(URL, timeout=120) as response, path.open("wb") as stream:
+            with urlopen(url, timeout=120) as response, path.open("wb") as stream:
                 copyfileobj(response, stream, length=1024 * 1024)
             return
         except OSError:

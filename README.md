@@ -16,7 +16,7 @@ Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The
 clone command selects the branch containing this README and the implementation.
 
 ```sh
-git clone --branch codex/evm-file-extension https://github.com/fielddynamics/evm.git
+git clone --branch codex/saturn-satellite-packages https://github.com/fielddynamics/evm.git
 cd evm
 uv sync --locked --extra generation
 uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
@@ -170,3 +170,7 @@ supports queries between any covered targets.
 
 The full DE442 dataset is named `de442.evm`. Individual downloads add
 the NAIF ID and object name, such as `de442-301-moon.evm`.
+
+The [Saturn satellite build](benchmarks/results/saturn-satellites.md)
+uses supplemental JPL kernels to create the same `.evm` packages
+for Titan and the other Saturnian moon targets.
