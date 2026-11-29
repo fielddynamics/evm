@@ -96,3 +96,7 @@ The [maximum-error comparison](benchmarks/results/earth-accuracy.md)
 benchmarks Fourier and Chebyshev fits under common byte caps. The packed
 Fourier codec stores the shared period once and preserves float64
 coefficients.
+
+The [full-span Earth–Sun comparison](benchmarks/results/earth-full-span.md)
+covers the entire DE442s interval and checks packed Fourier and Chebyshev
+SPK fits at three common byte caps.
