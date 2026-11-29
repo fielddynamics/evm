@@ -238,7 +238,7 @@ def optimize(
 
     fingerprint = sha256(
         json.dumps(
-            [1, asdict(config), provenance, np.__version__, version("scipy")],
+            [2, asdict(config), provenance, np.__version__, version("scipy")],
             sort_keys=True,
         ).encode()
     )
@@ -278,12 +278,13 @@ def optimize(
             frontier = _frontier(batch(tuple(g) for g in state["frontier"]))
             history = [Score(**entry) for entry in state["history"]]
         else:
-            greedy = fit_baseline(train, xyz, max_terms=config.max_terms)
-            warm = tuple(
-                t.omega_rad_per_s
-                for t in greedy.system.epicycles
-                if config.min_frequency <= t.omega_rad_per_s <= config.max_frequency
+            greedy = fit_baseline(
+                train,
+                xyz,
+                max_terms=config.max_terms,
+                frequency_bounds=(config.min_frequency, config.max_frequency),
             )
+            warm = tuple(term.omega_rad_per_s for term in greedy.system.epicycles)
             spectral = [
                 (float(f),)
                 for f in fft_seeds(train, xyz)

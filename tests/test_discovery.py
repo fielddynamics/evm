@@ -33,6 +33,27 @@ class DiscoveryTest(unittest.TestCase):
         )
         self.assertLess(fit.sampled_max_km, 1e-7)
 
+    def test_frequency_bounds_apply_during_discovery_and_refinement(self):
+        epochs = np.linspace(-500, 500, 401)
+        positions = np.cos(0.0743 * epochs)[:, None] * [[4, 2, 5]]
+        fit = fit_baseline(
+            epochs, positions, max_terms=1, frequency_bounds=(0.073, 0.075)
+        )
+        self.assertAlmostEqual(
+            fit.system.epicycles[0].omega_rad_per_s, 0.0743, places=9
+        )
+        self.assertLess(fit.sampled_max_km, 1e-7)
+        bounded = fit_baseline(
+            epochs, positions, max_terms=2, frequency_bounds=(0.07, 0.072)
+        )
+        self.assertTrue(bounded.system.epicycles)
+        self.assertTrue(
+            all(
+                0.07 <= term.omega_rad_per_s <= 0.072
+                for term in bounded.system.epicycles
+            )
+        )
+
     def test_trend_only_stops_without_adding_harmonics(self):
         epochs = np.arange(32)
         positions = [1, 2, 3] + epochs[:, None] * [4, 5, 6]

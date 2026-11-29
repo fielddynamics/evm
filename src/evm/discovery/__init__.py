@@ -40,14 +40,27 @@ def fft_seeds(et_s: ArrayLike, positions_km: ArrayLike) -> FloatArray:
 
 
 def fit_baseline(
-    et_s: ArrayLike, positions_km: ArrayLike, *, max_terms: int
+    et_s: ArrayLike,
+    positions_km: ArrayLike,
+    *,
+    max_terms: int,
+    frequency_bounds: tuple[float, float] | None = None,
 ) -> FitResult:
-    """Fit a drift plus up to max_terms shared XYZ frequencies on a uniform grid."""
+    """Fit a drift and shared XYZ frequencies, optionally bounded in rad/s."""
     epochs = np.asarray(et_s, dtype=np.float64)
     problem = FitProblem(epochs, positions_km)
     if type(max_terms) is not int or not 0 <= max_terms <= (epochs.size - 2) // 2:
         raise ValueError("max_terms exceeds the identifiable model size or is negative")
     bin_width, nyquist = _frequency_grid(epochs)
+    lower = 0.05 * bin_width
+    upper = float(np.nextafter(nyquist, 0))
+    if frequency_bounds is not None:
+        lo, hi = frequency_bounds
+        lower, upper = lo * problem.time_scale_s, hi * problem.time_scale_s
+        if not 0 < lower < upper < nyquist:
+            raise ValueError(
+                "Frequency bounds must be positive, ordered, and below Nyquist"
+            )
     frequencies = np.empty(0, dtype=np.float64)
     _, residual, _ = problem.project(frequencies)
     scale = max(float(np.linalg.norm(positions_km)), np.finfo(float).tiny)
@@ -57,7 +70,10 @@ def fit_baseline(
             break
         best_frequencies = frequencies
         best_score = score
-        for candidate in _candidates(residual, bin_width, nyquist):
+        candidates = _candidates(residual, bin_width, nyquist)
+        if frequency_bounds is not None:
+            candidates = np.unique(np.clip(candidates, lower, upper))
+        for candidate in candidates:
             seed = np.sort(np.append(frequencies, candidate))
             if (np.diff(seed) == 0).any():
                 continue
@@ -71,8 +87,9 @@ def fit_baseline(
         if best_frequencies is frequencies:
             break
 
-        frequencies = problem.refine_scaled(
-            best_frequencies, 0.05 * bin_width, float(np.nextafter(nyquist, 0))
-        )
+        frequencies = problem.refine_scaled(best_frequencies, lower, upper)
         residual = problem.project(frequencies)[1]
-    return problem.fit(frequencies / problem.time_scale_s)
+    physical = frequencies / problem.time_scale_s
+    if frequency_bounds is not None:
+        physical = np.unique(np.clip(physical, *frequency_bounds))
+    return problem.fit(physical)
