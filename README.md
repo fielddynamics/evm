@@ -83,3 +83,7 @@ Set `checkpoint=Path(...)` to save after each generation. Resume with
 total `generations` budget. Set `workers` for bounded parallel candidate
 evaluation. The [Earth–Sun ablation](benchmarks/results/evm-005-earth-ablation.md)
 includes a reproducible comparison and its measured errors.
+
+The [Earth–Sun size sweep](benchmarks/results/earth-error-size.md) compares
+larger greedy and genetic fits and tests a fixed Fourier basis against a
+separate final grid.
