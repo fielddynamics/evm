@@ -41,3 +41,31 @@ km/s, and acceleration in km/s², all in J2000 axes. Coverage includes both
 endpoints and is checked across both reference chains. The decoder validates
 the fields required for evaluation. Release metadata and manifest hash
 verification belong to the publication workflow.
+
+## Baseline fitting
+
+With the generation extra installed, use `evm.discovery.fit_baseline` with
+uniformly spaced ET seconds and an `(n, 3)` array of geometric positions in
+kilometers. The fitter starts with an offset and drift, ranks candidate
+frequencies by joint XYZ power on the residual, and refines the fitted
+frequencies continuously below Nyquist. For irregular epochs with known
+frequencies, use `evm.optimization.FitProblem.fit`.
+
+```python
+import numpy as np
+
+from evm.discovery import fit_baseline
+from evm.ephemeris import SPKSource
+
+epochs = np.linspace(0, 4 * 365.25 * 86400, 257)
+with SPKSource("de442s.bsp") as source:
+    earth_km = source.states(399, 10, epochs)[:, :3]
+fit = fit_baseline(epochs, earth_km, max_terms=2)
+print(fit.sampled_max_km)
+```
+
+The returned coefficients are provisional and the metrics describe training
+samples. In a four-year Earth–Sun smoke test, two terms gave a training RMS
+of 17,069 km and a maximum error of 30,321 km on 256 separate jittered epochs.
+This baseline is a starting point for optimization. Release accuracy has
+yet to be demonstrated.

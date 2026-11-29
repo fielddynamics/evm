@@ -13,6 +13,7 @@ dependencies = []
 generation = [
     "jplephem==2.24",
     "numpy==2.4.6",
+    "scipy==1.17.1",
     "spiceypy==8.0.2",
 ]
 
