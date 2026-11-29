@@ -100,3 +100,7 @@ coefficients.
 The [full-span Earth–Sun comparison](benchmarks/results/earth-full-span.md)
 covers the entire DE442s interval and checks packed Fourier and Chebyshev
 SPK fits at three common byte caps.
+
+The [eight-planet benchmark](benchmarks/results/planet-full-span.md)
+compares all catalogue planets against matched-size Chebyshev refits
+and exact DE442s subsets over the full kernel interval.

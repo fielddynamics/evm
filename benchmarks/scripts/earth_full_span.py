@@ -25,6 +25,9 @@ BYTE_CAPS = (1_443_840, 1_672_680, 7_157_760)
 TERM_COUNTS = (2048, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 4096, 6144, 8192)
 HEADER = Struct("<4sId")
 ENTRY = Struct("<dI")
+EARTH_LINKS = frozenset({(399, 3), (3, 0), (10, 0)})
+RECORD_DAYS = (4, 8, 12, 16, 24, 32, 40, 44, 48, 56, 64)
+DEGREES = (5, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27)
 
 
 def sizes(payload):
@@ -133,12 +136,21 @@ def predict_bundle(segments, epochs):
     return actual, max(boundary_jumps, default=0.0)
 
 
-def fourier_candidates(source, start, stop):
+def fourier_candidates(
+    source,
+    start,
+    stop,
+    *,
+    step=STEP,
+    term_counts=TERM_COUNTS,
+    edge_terms=(18, 20, 22, 24, 26),
+    edge_budget=None,
+):
     edges, first, last = partition(start, stop)
-    pieces = {terms: [] for terms in TERM_COUNTS}
-    worst = {terms: 0.0 for terms in TERM_COUNTS}
+    pieces = {terms: [] for terms in term_counts}
+    worst = {terms: 0.0 for terms in term_counts}
     for left, right in zip(edges[:-1], edges[1:], strict=True):
-        shifted = np.arange(left, right, STEP) + 0.37 * STEP
+        shifted = np.arange(left, right, step) + 0.37 * step
         truth = source(shifted)
         if left < first or right > last:
             training = np.linspace(left, right, 193)
@@ -151,7 +163,7 @@ def fourier_candidates(source, start, stop):
             ]
             local_truth = source(local_grid)
             trials = []
-            for terms in (18, 20, 22, 24, 26):
+            for terms in edge_terms:
                 for extension in (1.5, 1.6, 1.8, 2.0):
                     payload = edge_coefficients(
                         left, right, training, observations, terms, extension
@@ -160,10 +172,20 @@ def fourier_candidates(source, start, stop):
                     estimate = position(system, epoch, local_grid)
                     maximum = errors(estimate, local_truth, local_grid)["max_km"]
                     trials.append((maximum, len(payload), payload))
-            _, _, payload = min(trials)
+            if edge_budget is None:
+                _, _, payload = min(trials)
+            else:
+                _, _, payload = min(
+                    trials,
+                    key=lambda trial: (
+                        max(0.0, trial[0] - edge_budget),
+                        trial[1],
+                        trial[0],
+                    ),
+                )
             epoch, _, system = unpack_periodic(payload)
             maximum = errors(position(system, epoch, shifted), truth, shifted)["max_km"]
-            for terms in TERM_COUNTS:
+            for terms in term_counts:
                 pieces[terms].append((right, payload))
                 worst[terms] = max(worst[terms], maximum)
             continue
@@ -177,12 +199,12 @@ def fourier_candidates(source, start, stop):
                 order=order,
             )
             for spacing, padding, order in (
-                (STEP, 365, 8),
-                (STEP, 730, 8),
-                (STEP / 2, 365, 12),
+                (step, 365, 8),
+                (step, 730, 8),
+                (step / 2, 365, 12),
             )
         ]
-        for terms in TERM_COUNTS:
+        for terms in term_counts:
             trials = []
             for fit, stride in zip(fits, (1, 1, 2), strict=True):
                 prediction = fit.intervening_positions(terms, 0.37 * stride)[::stride]
@@ -203,35 +225,51 @@ def fourier_candidates(source, start, stop):
             },
             bundle(start, pieces[terms]),
         )
-        for terms in TERM_COUNTS
+        for terms in term_counts
     ]
     return candidates, edges
 
 
-def chebyshev_candidates(source, start, stop, selection, expected, file, limits):
+def chebyshev_candidates(
+    source,
+    start,
+    stop,
+    selection,
+    expected,
+    file,
+    limits,
+    *,
+    target=399,
+    record_days=RECORD_DAYS,
+    degrees=DEGREES,
+):
     best = dict.fromkeys(limits)
-    for days in (4, 8, 12, 16, 24, 32, 40, 44, 48, 56, 64):
+    for days in record_days:
         records = ceil((stop - start) / (days * DAY))
+        if (3 * (degrees[0] + 1) + 2) * records * 8 > max(limits):
+            continue
         step = float(np.nextafter((stop - start) / records, np.inf))
         midpoints = start + (np.arange(records) + 0.5) * step
         nodes = np.cos(np.pi * (np.arange(32) + 0.5) / 32)
         observations = source(midpoints + nodes[:, None] * (step / 2))
         record = np.minimum(((selection - start) / step).astype(int), records - 1)
         local = (2 / step) * (selection - midpoints[record])
-        for degree in (5, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27):
+        for degree in degrees:
+            if (3 * (degree + 1) + 2) * records * 8 > max(limits):
+                break
             coefficients = np.polynomial.chebyshev.chebfit(
                 nodes, observations.reshape(nodes.size, -1), degree
             ).reshape(degree + 1, records, 3)
             file.unlink(missing_ok=True)
-            handle = spiceypy.spkopn(str(file), "Earth Sun full coverage", 0)
+            handle = spiceypy.spkopn(str(file), "Sun-relative fitted positions", 0)
             spiceypy.spkw02(
                 handle,
-                399,
+                target,
                 10,
                 "J2000",
                 start,
                 stop,
-                "Earth relative to Sun",
+                "Target relative to Sun",
                 step,
                 records,
                 degree,
@@ -242,6 +280,23 @@ def chebyshev_candidates(source, start, stop, selection, expected, file, limits)
             length = file.stat().st_size
             if length > max(limits):
                 break
+            # A maximum on any subset is a lower bound for the full grid.
+            sample = slice(None, None, 32)
+            estimate = np.polynomial.chebyshev.chebval(
+                local[sample, None], coefficients[:, record[sample]], tensor=False
+            )
+            lower_bound = float(
+                np.linalg.norm(estimate - expected[sample], axis=1).max()
+            )
+            if not any(
+                length <= limit
+                and (
+                    candidate is None or (lower_bound, length) < accuracy_key(candidate)
+                )
+                for limit, candidate in best.items()
+            ):
+                continue
+
             maximum = 0.0
             for begin in range(0, selection.size, 16384):
                 mask = slice(begin, begin + 16384)
@@ -264,28 +319,80 @@ def chebyshev_candidates(source, start, stop, selection, expected, file, limits)
     return best
 
 
-def cspice_positions(path, epochs):
+def cspice_positions(path, epochs, target=399):
     spiceypy.furnsh(str(path))
     try:
-        states, _ = spiceypy.spkezr("399", epochs, "J2000", "NONE", "10")
+        states, _ = spiceypy.spkezr(str(target), epochs, "J2000", "NONE", "10")
         return states[:, :3]
     finally:
         spiceypy.unload(str(path))
 
 
-def extract_subset(kernel, file, start, stop):
+def extract_subset(kernel, file, start, stop, links=EARTH_LINKS):
     handle = spiceypy.dafopr(str(kernel))
-    output = spiceypy.spkopn(str(file), "Earth Sun exact DE442s subset", 0)
+    output = spiceypy.spkopn(str(file), "Exact DE442s subset", 0)
     try:
         spiceypy.dafbfs(handle)
         while spiceypy.daffna():
             summary = spiceypy.dafgs(5)
             _, ids = spiceypy.dafus(summary, 2, 6)
-            if tuple(ids[:2]) in {(399, 3), (3, 0), (10, 0)}:
+            if tuple(ids[:2]) in links:
                 spiceypy.spksub(handle, summary, spiceypy.dafgn(), start, stop, output)
     finally:
         spiceypy.spkcls(output)
         spiceypy.dafcls(handle)
+
+
+def holdout(start, stop, boundaries):
+    # Final samples are shared across all methods and include both sides of each join.
+    grid = np.arange(start, stop, 4 * DAY)
+    widths = np.minimum(4 * DAY, stop - grid)
+    jitter = np.random.default_rng(3151).uniform(0, 1, size=grid.size)
+    around = boundaries[1:-1, None] + [-1800.0, -2.0, 0.0, 2.0, 1800.0]
+    near_endpoints = [start + 2.0, start + 1800.0, stop - 1800.0, stop - 2.0]
+    return np.unique(
+        np.r_[start, stop, near_endpoints, grid + widths * jitter, around.ravel()]
+    )
+
+
+def check_fourier(candidate, final, expected, start, stop, target=399):
+    row, payload = candidate
+    segments = list(decode_bundle(payload))
+    actual, jumps = predict_bundle(segments, final)
+    worst = np.linalg.norm(actual - expected, axis=1).argmax()
+    checks = np.unique(
+        np.r_[
+            0,
+            final.size - 1,
+            worst,
+            np.linspace(0, final.size - 1, 128, dtype=int),
+        ]
+    )
+    stops = np.array([segment[1] for segment in segments])
+    indices = np.minimum(
+        np.searchsorted(stops, final[checks], side="right"), len(segments) - 1
+    )
+    for index in np.unique(indices):
+        begin, end, epoch, system = segments[index]
+        model = BodyModel(
+            Body(target, "Sun-relative benchmark fixture", "body_center", 0),
+            epoch,
+            (begin, end),
+            system,
+        )
+        runtime = Ephemeris([model])
+        for check in checks[indices == index]:
+            actual[check] = runtime.state(target, float(final[check])).position_km
+    edge = (final < start + PADDING_DAYS * DAY) | (final > stop - PADDING_DAYS * DAY)
+    return {
+        **row,
+        **sizes(payload),
+        "holdout": errors(actual, expected, final),
+        "max_segment_join_jump_km": jumps,
+        "edge_holdout": errors(actual[edge], expected[edge], final[edge]),
+        "interior_holdout": errors(actual[~edge], expected[~edge], final[~edge]),
+        "runtime_checks": int(checks.size),
+    }
 
 
 def main():
@@ -313,59 +420,8 @@ def main():
         chebyshev = chebyshev_candidates(
             positions, start, stop, selection, positions(selection), file, BYTE_CAPS
         )
-        # Final samples are shared across all methods and include both sides of each join.
-        grid = np.arange(start, stop, 4 * DAY)
-        widths = np.minimum(4 * DAY, stop - grid)
-        jitter = np.random.default_rng(3151).uniform(0, 1, size=grid.size)
-        around = boundaries[1:-1, None] + [-1800.0, -2.0, 0.0, 2.0, 1800.0]
-        near_endpoints = [start + 2.0, start + 1800.0, stop - 1800.0, stop - 2.0]
-        final = np.unique(
-            np.r_[start, stop, near_endpoints, grid + widths * jitter, around.ravel()]
-        )
+        final = holdout(start, stop, boundaries)
         expected = cspice_positions(kernel, final)
-
-        def check_fourier(candidate):
-            row, payload = candidate
-            segments = list(decode_bundle(payload))
-            actual, jumps = predict_bundle(segments, final)
-            worst = np.linalg.norm(actual - expected, axis=1).argmax()
-            checks = np.unique(
-                np.r_[
-                    0,
-                    final.size - 1,
-                    worst,
-                    np.linspace(0, final.size - 1, 128, dtype=int),
-                ]
-            )
-            stops = np.array([segment[1] for segment in segments])
-            indices = np.minimum(
-                np.searchsorted(stops, final[checks], side="right"), len(segments) - 1
-            )
-            for index in np.unique(indices):
-                begin, end, epoch, system = segments[index]
-                model = BodyModel(
-                    Body(399, "Earth Sun fixture", "body_center", 0),
-                    epoch,
-                    (begin, end),
-                    system,
-                )
-                runtime = Ephemeris([model])
-                for check in checks[indices == index]:
-                    actual[check] = runtime.state(399, float(final[check])).position_km
-            edge = (final < start + PADDING_DAYS * DAY) | (
-                final > stop - PADDING_DAYS * DAY
-            )
-            return {
-                **row,
-                **sizes(payload),
-                "holdout": errors(actual, expected, final),
-                "max_segment_join_jump_km": jumps,
-                "edge_holdout": errors(actual[edge], expected[edge], final[edge]),
-                "interior_holdout": errors(
-                    actual[~edge], expected[~edge], final[~edge]
-                ),
-                "runtime_checks": int(checks.size),
-            }
 
         comparisons = {}
         for cap, candidate in chebyshev.items():
@@ -376,7 +432,7 @@ def main():
             spk = cspice_positions(file, final)
             winner = min((c for c in fourier if len(c[1]) <= cap), key=accuracy_key)
             comparisons[cap] = {
-                "fourier": check_fourier(winner),
+                "fourier": check_fourier(winner, final, expected, start, stop),
                 "chebyshev": {
                     **row,
                     **sizes(payload),
