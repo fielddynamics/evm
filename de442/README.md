@@ -1,6 +1,6 @@
 # JPL DE442 downloads
 
-The full source kernel spans 1550-01-01 through 2650-01-25 TDB. All 14 target IDs are in the [combined archive](https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/de442.evm). See the [benchmark](benchmark.json) and [audit](audit.json).
+The full source kernel spans 1549-12-31 through 2650-01-25 TDB. All 14 target IDs are in the [combined archive](https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/de442.evm). See the [benchmark](benchmark.json) and [audit](audit.json).
 
 Coverage in TDB seconds since J2000 is -1.42007e+10 through 2.05141e+10.
 
