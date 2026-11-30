@@ -37,7 +37,11 @@ def read_chunks(stream, digest):
         entry = header + payload
         digest.update(entry)
         if entries and size + ENTRY.size + length > CHUNK_BYTES:
-            yield first, left, HEADER.pack(magic, len(entries), first) + b"".join(entries)
+            yield (
+                first,
+                left,
+                HEADER.pack(magic, len(entries), first) + b"".join(entries),
+            )
             first, entries, size = left, [], HEADER.size
         entries.append(entry)
         size += ENTRY.size + length
@@ -63,7 +67,9 @@ def partition(source, staging):
         }
         digest = sha256()
         with archive.open(primary) as stream:
-            for part, (start, stop, bundle) in enumerate(read_chunks(stream, digest), 1):
+            for part, (start, stop, bundle) in enumerate(
+                read_chunks(stream, digest), 1
+            ):
                 child = deepcopy(manifest)
                 child["valid_et_s"] = [start, stop]
                 child_row = next(
@@ -75,7 +81,10 @@ def partition(source, staging):
                 write_zip(
                     path,
                     child,
-                    ((item["file"], payloads[item["file"]]) for item in child["targets"]),
+                    (
+                        (item["file"], payloads[item["file"]])
+                        for item in child["targets"]
+                    ),
                 )
                 if path.stat().st_size >= FILE_LIMIT:
                     raise ValueError(f"{path.name} exceeds the download size limit")

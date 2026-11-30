@@ -15,7 +15,7 @@ worst sampled position error was **0.828 m** for local queries and
 Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone https://github.com/fielddynamics/evm.git
+git clone --single-branch --branch main https://github.com/fielddynamics/evm.git
 cd evm
 uv sync --locked --extra generation
 uv run --locked --extra generation python -m evm.cli inspect de442s.bsp

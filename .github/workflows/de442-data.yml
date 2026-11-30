@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Inspect DE442 or build the DE442 or Saturn model archive
+        description: Inspect DE442 or build a planetary, satellite, or small-body collection
         type: choice
         options: [inventory, full, saturn, saturn-full, jupiter, mars, uranus, neptune, pluto, small-bodies]
         default: inventory
