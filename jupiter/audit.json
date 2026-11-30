@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "sources_in_load_order": [
+    {
+      "name": "jup348.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup348.bsp",
+      "sha256": "9b04592fb6d5448eba480c347b60ed5f0629d049e59417c40039021b64662701",
+      "bytes": 59772928
+    },
+    {
+      "name": "jup349.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup349.bsp",
+      "sha256": "a8f682fd0f156db47ee9672e0276f0842eb70d3ade8533fed59e38b6d5032971",
+      "bytes": 97525760
+    },
+    {
+      "name": "jup365.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup365.bsp",
+      "sha256": "dbf016c01ba4d022154838000cf3f06962cf958ddc503a366f7fe8f81495c5cb",
+      "bytes": 1136581632
+    },
+    {
+      "name": "de442.bsp",
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp",
+      "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+      "bytes": 119771136
+    }
+  ],
+  "source_moon_ids": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    514,
+    515,
+    516,
+    55527,
+    55528,
+    55529,
+    55530,
+    55531,
+    55532,
+    55533,
+    55534,
+    55535,
+    55536,
+    55537,
+    55538,
+    55539,
+    55540,
+    55541,
+    55542,
+    55543,
+    55544
+  ],
+  "requested_moon_ids": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    514,
+    515,
+    516,
+    55527,
+    55528,
+    55529,
+    55530,
+    55531,
+    55532,
+    55533,
+    55534,
+    55535,
+    55536,
+    55537,
+    55538,
+    55539,
+    55540,
+    55541,
+    55542,
+    55543,
+    55544
+  ],
+  "failed_targets": {},
+  "package_count": 29,
+  "partitions": {
+    "515": {
+      "name": "Adrastea",
+      "full_package_sha256": "3503b4977f64386180acb1dcfbdcc263459db1dfb1f72140e33d7cfbdb2e0420",
+      "full_package_bytes": 540820008,
+      "part_count": 8,
+      "maximum_resolved_sampled_position_m": 52.117577104604194,
+      "sample_count_per_part": 128
+    },
+    "516": {
+      "name": "Metis",
+      "full_package_sha256": "9bd0ba583c9c5e59e6d37b1e96881c9c9c6d95516142beddaba1202bfcd1d84a",
+      "full_package_bytes": 263694497,
+      "part_count": 4,
+      "maximum_resolved_sampled_position_m": 124.86490657228444,
+      "sample_count_per_part": 128
+    }
+  },
+  "published_package_count": 39
+}

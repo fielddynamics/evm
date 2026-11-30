@@ -1,0 +1,1677 @@
+{
+  "format": "evm-package-index-v1",
+  "expected_moon_targets": 26,
+  "packages": [
+    {
+      "body_id": 5,
+      "name": "Jupiter Barycenter",
+      "file": "jupiter-5-jupiter-barycenter.evm",
+      "contains": [
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 13.898668310365936,
+      "bytes": 686910,
+      "sha256": "c1afbb6b5f9dfc3fd5ed5bda831cf08cfa279b2efd609972a279749281d5e7c9",
+      "pieces": 93,
+      "sample_count": 1674,
+      "local_max_position_m": 32.728882222755786,
+      "local_max_velocity_mm_per_s": 1.4575779270218574,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-5-jupiter-barycenter.evm"
+    },
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "file": "jupiter-10-sun.evm",
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 12.02349069239043,
+      "bytes": 283215,
+      "sha256": "3623353254570ef356ab5731f065aa8f7bfd4805d9404f0ebdc04c51803cca4b",
+      "pieces": 81,
+      "sample_count": 1458,
+      "local_max_position_m": 43.94515911192307,
+      "local_max_velocity_mm_per_s": 0.845043405739644,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-10-sun.evm"
+    },
+    {
+      "body_id": 501,
+      "name": "Io",
+      "file": "jupiter-501-io.evm",
+      "contains": [
+        {
+          "body_id": 501,
+          "name": "Io",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 31.825474619279294,
+      "bytes": 21774824,
+      "sha256": "f69884c5a263786ddf8d336ed7efbd7e979227f05ebfd3f32f2408b7fdfaa764",
+      "pieces": 884,
+      "sample_count": 15912,
+      "local_max_position_m": 61.24510694639825,
+      "local_max_velocity_mm_per_s": 657.1430235892758,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-501-io.evm"
+    },
+    {
+      "body_id": 502,
+      "name": "Europa",
+      "file": "jupiter-502-europa.evm",
+      "contains": [
+        {
+          "body_id": 502,
+          "name": "Europa",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 32.00424458065108,
+      "bytes": 21756695,
+      "sha256": "b3eeb6dd2b7998a4752cfe9b19193c72d79bc3d1624725877bc3ad76adec1584",
+      "pieces": 884,
+      "sample_count": 15912,
+      "local_max_position_m": 53.976780749189686,
+      "local_max_velocity_mm_per_s": 686.6409721007882,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-502-europa.evm"
+    },
+    {
+      "body_id": 503,
+      "name": "Ganymede",
+      "file": "jupiter-503-ganymede.evm",
+      "contains": [
+        {
+          "body_id": 503,
+          "name": "Ganymede",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 17.45575568503251,
+      "bytes": 13686929,
+      "sha256": "f860744164f86bd24ba3c2169855a07e41fe59ecff2cb482efec476364593eb2",
+      "pieces": 242,
+      "sample_count": 4356,
+      "local_max_position_m": 70.98755888661776,
+      "local_max_velocity_mm_per_s": 112.7921712841383,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-503-ganymede.evm"
+    },
+    {
+      "body_id": 504,
+      "name": "Callisto",
+      "file": "jupiter-504-callisto.evm",
+      "contains": [
+        {
+          "body_id": 504,
+          "name": "Callisto",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 29.49893946349565,
+      "bytes": 10978404,
+      "sha256": "6cfacd0e7ae35b33a8beaa2c42455bd04fc0dec40267ca6f1388b2c2eb73b8ad",
+      "pieces": 242,
+      "sample_count": 4356,
+      "local_max_position_m": 99.5548402721956,
+      "local_max_velocity_mm_per_s": 17.557733397678614,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-504-callisto.evm"
+    },
+    {
+      "body_id": 505,
+      "name": "Amalthea",
+      "file": "jupiter-505-amalthea.evm",
+      "contains": [
+        {
+          "body_id": 505,
+          "name": "Amalthea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 44.03100696994639,
+      "bytes": 45933847,
+      "sha256": "a223926df0fa388c38a3179f5cbc92204bdd6b7f0a9a836c7a73712b53e29190",
+      "pieces": 1740,
+      "sample_count": 31320,
+      "local_max_position_m": 69.14705514618335,
+      "local_max_velocity_mm_per_s": 340.53463606055107,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-505-amalthea.evm"
+    },
+    {
+      "body_id": 514,
+      "name": "Thebe",
+      "file": "jupiter-514-thebe.evm",
+      "contains": [
+        {
+          "body_id": 514,
+          "name": "Thebe",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 18.50353079759532,
+      "bytes": 70161889,
+      "sha256": "cb4155c66cf7dc711f2eba5aa84287f9d1aea96e0b87da33d53c101af43902a4",
+      "pieces": 1740,
+      "sample_count": 31320,
+      "local_max_position_m": 44.330547752220305,
+      "local_max_velocity_mm_per_s": 688.3215253159916,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-514-thebe.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-01.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        -10077345000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "1680 AUG 29 13:30:00.000"
+      ],
+      "resolved_sampled_max_m": 34.8057447891231,
+      "bytes": 77461340,
+      "sha256": "8c93cead3a05508b96ccc7accc715f5f8eeb98fa2f4e7f81bc08cf23297c205c",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 1,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-01.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-02.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -10077345000.0,
+        -7532619300.0
+      ],
+      "coverage_tdb": [
+        "1680 AUG 29 13:30:00.000",
+        "1761 APR 20 09:45:00.000"
+      ],
+      "resolved_sampled_max_m": 22.006592647986594,
+      "bytes": 77463175,
+      "sha256": "212be42354b7f2798ba7aa482c82f4406993c65eef93423b0116e82347f516cc",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 2,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-02.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-03.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -7532619300.0,
+        -4988028600.0
+      ],
+      "coverage_tdb": [
+        "1761 APR 20 09:45:00.000",
+        "1841 DEC 08 16:30:00.000"
+      ],
+      "resolved_sampled_max_m": 18.383283999592752,
+      "bytes": 77468021,
+      "sha256": "c10c2817ce183bcda562984a9a245b0a91f0514980b2df64dea891af37229e07",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 3,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-03.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-04.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -4988028600.0,
+        -2443302900.0
+      ],
+      "coverage_tdb": [
+        "1841 DEC 08 16:30:00.000",
+        "1922 JUL 30 12:45:00.000"
+      ],
+      "resolved_sampled_max_m": 20.37674678927592,
+      "bytes": 77473390,
+      "sha256": "626b6874ac527e32c35516db7c68145a664879f146becdf5fd7b0b0b882e950e",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 4,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-04.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-05.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -2443302900.0,
+        101312100.0
+      ],
+      "coverage_tdb": [
+        "1922 JUL 30 12:45:00.000",
+        "2003 MAR 19 02:15:00.000"
+      ],
+      "resolved_sampled_max_m": 22.155170556123995,
+      "bytes": 77463233,
+      "sha256": "3747a406ce7e719581cff8d624ee334e0f8a212193d36da9faeb915da95fdde5",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 5,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-05.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-06.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        101312100.0,
+        2645994600.0
+      ],
+      "coverage_tdb": [
+        "2003 MAR 19 02:15:00.000",
+        "2083 NOV 06 10:30:00.000"
+      ],
+      "resolved_sampled_max_m": 27.925777940859213,
+      "bytes": 77464788,
+      "sha256": "da99bb32f38ae1a9d2df041aece7baa286c02994fd628f117387f2e6ea0d812e",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 6,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-06.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-07.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        2645994600.0,
+        5190631200.0
+      ],
+      "coverage_tdb": [
+        "2083 NOV 06 10:30:00.000",
+        "2164 JUN 26 06:00:00.000"
+      ],
+      "resolved_sampled_max_m": 23.89794704686361,
+      "bytes": 77472259,
+      "sha256": "3dd95d69ca47b28623bd633fe08ac2e5429afe345da09751bb358cf94a7c6a59",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 7,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-07.evm"
+    },
+    {
+      "body_id": 515,
+      "name": "Adrastea",
+      "file": "jupiter-515-adrastea-part-08.evm",
+      "contains": [
+        {
+          "body_id": 515,
+          "name": "Adrastea",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        5190631200.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "2164 JUN 26 06:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 52.117577104604194,
+      "bytes": 37233625,
+      "sha256": "d6ab0f72dea0475db8868493e1a98a04edc8897ae39042802feecc38b1c1e6d8",
+      "pieces": 873266,
+      "sample_count": 15718788,
+      "local_max_position_m": 64.97917169570198,
+      "local_max_velocity_mm_per_s": 598.3643757267323,
+      "part": 8,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-515-adrastea-part-08.evm"
+    },
+    {
+      "body_id": 516,
+      "name": "Metis",
+      "file": "jupiter-516-metis-part-01.evm",
+      "contains": [
+        {
+          "body_id": 516,
+          "name": "Metis",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        -7207674300.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "1771 AUG 07 08:15:00.000"
+      ],
+      "resolved_sampled_max_m": 122.68404143485546,
+      "bytes": 79155784,
+      "sha256": "bca9eb48e9627ff05b6ab5c700c9a555a207a79f280f31ae667d7ed5490650c6",
+      "pieces": 206130,
+      "sample_count": 3710340,
+      "local_max_position_m": 124.99866474664853,
+      "local_max_velocity_mm_per_s": 518.6064944307567,
+      "part": 1,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-516-metis-part-01.evm"
+    },
+    {
+      "body_id": 516,
+      "name": "Metis",
+      "file": "jupiter-516-metis-part-02.evm",
+      "contains": [
+        {
+          "body_id": 516,
+          "name": "Metis",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -7207674300.0,
+        -1818882000.0
+      ],
+      "coverage_tdb": [
+        "1771 AUG 07 08:15:00.000",
+        "1942 MAY 13 15:00:00.000"
+      ],
+      "resolved_sampled_max_m": 124.86490657228444,
+      "bytes": 79145303,
+      "sha256": "4c7d0251c9956f77a22583b5b463267c1db0fc0fb5143378e97f50c9974fefc5",
+      "pieces": 206130,
+      "sample_count": 3710340,
+      "local_max_position_m": 124.99866474664853,
+      "local_max_velocity_mm_per_s": 518.6064944307567,
+      "part": 2,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-516-metis-part-02.evm"
+    },
+    {
+      "body_id": 516,
+      "name": "Metis",
+      "file": "jupiter-516-metis-part-03.evm",
+      "contains": [
+        {
+          "body_id": 516,
+          "name": "Metis",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -1818882000.0,
+        3574573200.0
+      ],
+      "coverage_tdb": [
+        "1942 MAY 13 15:00:00.000",
+        "2113 APR 10 21:00:00.000"
+      ],
+      "resolved_sampled_max_m": 118.56193883320275,
+      "bytes": 79148903,
+      "sha256": "4c3c63e55a7d006e281ad243d8af09fcd59895ef6b9c5bc2ffca17a57edea1f8",
+      "pieces": 206130,
+      "sample_count": 3710340,
+      "local_max_position_m": 124.99866474664853,
+      "local_max_velocity_mm_per_s": 518.6064944307567,
+      "part": 3,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-516-metis-part-03.evm"
+    },
+    {
+      "body_id": 516,
+      "name": "Metis",
+      "file": "jupiter-516-metis-part-04.evm",
+      "contains": [
+        {
+          "body_id": 516,
+          "name": "Metis",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        3574573200.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "2113 APR 10 21:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 117.22716850493137,
+      "bytes": 42821513,
+      "sha256": "f186148a6b4097b75d7419e9f4ae641d8c1c951b335bb28e9aecdb407deb6d70",
+      "pieces": 206130,
+      "sample_count": 3710340,
+      "local_max_position_m": 124.99866474664853,
+      "local_max_velocity_mm_per_s": 518.6064944307567,
+      "part": 4,
+      "local_error_scope": "full source interval",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-516-metis-part-04.evm"
+    },
+    {
+      "body_id": 599,
+      "name": "Jupiter",
+      "file": "jupiter-599-jupiter.evm",
+      "contains": [
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        6312168000.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2200 JAN 10 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 53.81326927713561,
+      "bytes": 5525529,
+      "sha256": "45efbb38acf08a42fdfff91f37eb95465f85b38405153dd8b280f0588cf9c743",
+      "pieces": 861,
+      "sample_count": 15498,
+      "local_max_position_m": 61.74797779655965,
+      "local_max_velocity_mm_per_s": 14.349166196993007,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-599-jupiter.evm"
+    },
+    {
+      "body_id": 55527,
+      "name": "S/2011_J_4",
+      "file": "jupiter-55527-s-2011-j-4.evm",
+      "contains": [
+        {
+          "body_id": 55527,
+          "name": "S/2011_J_4",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 33.26131959281796,
+      "bytes": 6108751,
+      "sha256": "a6ff6a1364c200cb7c252701f3a5c8227c1d5c504af608ca030609ffef86697b",
+      "pieces": 93,
+      "sample_count": 1674,
+      "local_max_position_m": 45.519032698294225,
+      "local_max_velocity_mm_per_s": 551.1378866536417,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55527-s-2011-j-4.evm"
+    },
+    {
+      "body_id": 55528,
+      "name": "S/2018_J_5",
+      "file": "jupiter-55528-s-2018-j-5.evm",
+      "contains": [
+        {
+          "body_id": 55528,
+          "name": "S/2018_J_5",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 41.20402023549221,
+      "bytes": 5813735,
+      "sha256": "0b3eb08131b59eb538f741667d7fd54b7e3e9b3ef31577cca933a0b7af6e610f",
+      "pieces": 92,
+      "sample_count": 1656,
+      "local_max_position_m": 70.81185326455812,
+      "local_max_velocity_mm_per_s": 514.2079299476742,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55528-s-2018-j-5.evm"
+    },
+    {
+      "body_id": 55529,
+      "name": "S/2024_J_1",
+      "file": "jupiter-55529-s-2024-j-1.evm",
+      "contains": [
+        {
+          "body_id": 55529,
+          "name": "S/2024_J_1",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 34.97128281668245,
+      "bytes": 5818531,
+      "sha256": "5c1c191695b33fe8457a538099ac412170dd58f70ec9467fc1d3ea1f7a7487c6",
+      "pieces": 91,
+      "sample_count": 1638,
+      "local_max_position_m": 117.55575309780987,
+      "local_max_velocity_mm_per_s": 814.9090581841238,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55529-s-2024-j-1.evm"
+    },
+    {
+      "body_id": 55530,
+      "name": "S/2011_J_5",
+      "file": "jupiter-55530-s-2011-j-5.evm",
+      "contains": [
+        {
+          "body_id": 55530,
+          "name": "S/2011_J_5",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 14.91621380440527,
+      "bytes": 5813302,
+      "sha256": "19ec4665b159de532d25350968684b5f2dfcb9a4fcfcda16e4a6d1c8c158011f",
+      "pieces": 91,
+      "sample_count": 1638,
+      "local_max_position_m": 121.39518414901303,
+      "local_max_velocity_mm_per_s": 669.249081576145,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55530-s-2011-j-5.evm"
+    },
+    {
+      "body_id": 55531,
+      "name": "S/2010_J_3",
+      "file": "jupiter-55531-s-2010-j-3.evm",
+      "contains": [
+        {
+          "body_id": 55531,
+          "name": "S/2010_J_3",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 22.464842839566586,
+      "bytes": 5926468,
+      "sha256": "3fb994ea1599ca8e073ad25fb9ae42586d5a37465db5adfe258e098175fb3149",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 46.16075067335944,
+      "local_max_velocity_mm_per_s": 0.6459053030597827,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55531-s-2010-j-3.evm"
+    },
+    {
+      "body_id": 55532,
+      "name": "S/2010_J_4",
+      "file": "jupiter-55532-s-2010-j-4.evm",
+      "contains": [
+        {
+          "body_id": 55532,
+          "name": "S/2010_J_4",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 38.37196906850383,
+      "bytes": 5873723,
+      "sha256": "a26a894f074fb6aab64fc6852d4a7c93649cb1857c7f33d7fc84f56c3b4c1dfc",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 57.12697244225049,
+      "local_max_velocity_mm_per_s": 0.6152113148414893,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55532-s-2010-j-4.evm"
+    },
+    {
+      "body_id": 55533,
+      "name": "S/2010_J_5",
+      "file": "jupiter-55533-s-2010-j-5.evm",
+      "contains": [
+        {
+          "body_id": 55533,
+          "name": "S/2010_J_5",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 15.20344250701641,
+      "bytes": 5798948,
+      "sha256": "2a4337d42db7154cd577ac996604cab0a84fb27da013c6cd8825e75b45f38caa",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 33.29891434882407,
+      "local_max_velocity_mm_per_s": 0.6234019654501117,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55533-s-2010-j-5.evm"
+    },
+    {
+      "body_id": 55534,
+      "name": "S/2010_J_6",
+      "file": "jupiter-55534-s-2010-j-6.evm",
+      "contains": [
+        {
+          "body_id": 55534,
+          "name": "S/2010_J_6",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 20.27127958448232,
+      "bytes": 5931830,
+      "sha256": "2ab9bac3fbcb6b5a2c3dd690fdff2f54a94f7ccd64858cca7051b9c1eea876a6",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 39.385784719003134,
+      "local_max_velocity_mm_per_s": 0.5919846989127423,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55534-s-2010-j-6.evm"
+    },
+    {
+      "body_id": 55535,
+      "name": "S/2011_J_6",
+      "file": "jupiter-55535-s-2011-j-6.evm",
+      "contains": [
+        {
+          "body_id": 55535,
+          "name": "S/2011_J_6",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 46.94934282310781,
+      "bytes": 5798866,
+      "sha256": "be65a3aa0719b789b5670c1e572cb5fa3da359f612cdefb5412cd535233c3e2f",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 53.80268548243373,
+      "local_max_velocity_mm_per_s": 0.6240642474283798,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55535-s-2011-j-6.evm"
+    },
+    {
+      "body_id": 55536,
+      "name": "S/2017_J_12",
+      "file": "jupiter-55536-s-2017-j-12.evm",
+      "contains": [
+        {
+          "body_id": 55536,
+          "name": "S/2017_J_12",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 19.49185653278544,
+      "bytes": 5798839,
+      "sha256": "cae2ca129682a2af46bfe3988a5113d5d0a5af4314b7ace7525e90df82b5d58d",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 28.73242858015574,
+      "local_max_velocity_mm_per_s": 0.6127140090129058,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55536-s-2017-j-12.evm"
+    },
+    {
+      "body_id": 55537,
+      "name": "S/2017_J_13",
+      "file": "jupiter-55537-s-2017-j-13.evm",
+      "contains": [
+        {
+          "body_id": 55537,
+          "name": "S/2017_J_13",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 49.88333968694416,
+      "bytes": 5866678,
+      "sha256": "2852cdfa50f8a8badb547c18be6e275fbeca656ba5afb4b11718c7707d38c85c",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 55.296003088914595,
+      "local_max_velocity_mm_per_s": 0.5911563605812374,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55537-s-2017-j-13.evm"
+    },
+    {
+      "body_id": 55538,
+      "name": "S/2017_J_14",
+      "file": "jupiter-55538-s-2017-j-14.evm",
+      "contains": [
+        {
+          "body_id": 55538,
+          "name": "S/2017_J_14",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 35.78374457006867,
+      "bytes": 6420722,
+      "sha256": "803e26df51031cbe9513a7c7ef3dde9cfc9d19ae795c0b80e790395e69762ef2",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 52.746737282439376,
+      "local_max_velocity_mm_per_s": 0.6074671611871906,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55538-s-2017-j-14.evm"
+    },
+    {
+      "body_id": 55539,
+      "name": "S/2017_J_15",
+      "file": "jupiter-55539-s-2017-j-15.evm",
+      "contains": [
+        {
+          "body_id": 55539,
+          "name": "S/2017_J_15",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 43.516122542215335,
+      "bytes": 5826895,
+      "sha256": "fb6b031450b50b08e47f40579551b10972a6b7f682f3dc8d5a5687a2ccd0ef49",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 44.08344244916425,
+      "local_max_velocity_mm_per_s": 0.6277115890804101,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55539-s-2017-j-15.evm"
+    },
+    {
+      "body_id": 55540,
+      "name": "S/2017_J_16",
+      "file": "jupiter-55540-s-2017-j-16.evm",
+      "contains": [
+        {
+          "body_id": 55540,
+          "name": "S/2017_J_16",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 55.102417509931946,
+      "bytes": 5815067,
+      "sha256": "0a6057cd71160cd11ee484af9852f6b9661c5995a5b8908c7363304571143850",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 57.33300705337509,
+      "local_max_velocity_mm_per_s": 0.6133698874782073,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55540-s-2017-j-16.evm"
+    },
+    {
+      "body_id": 55541,
+      "name": "S/2017_J_17",
+      "file": "jupiter-55541-s-2017-j-17.evm",
+      "contains": [
+        {
+          "body_id": 55541,
+          "name": "S/2017_J_17",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 31.955508304921583,
+      "bytes": 6182165,
+      "sha256": "310ebbc14046c8a7d50fc912c0f960d1a8943c6237c071c2a2e124c026d4902e",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 55.21389005112764,
+      "local_max_velocity_mm_per_s": 0.38901734120752424,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55541-s-2017-j-17.evm"
+    },
+    {
+      "body_id": 55542,
+      "name": "S/2017_J_18",
+      "file": "jupiter-55542-s-2017-j-18.evm",
+      "contains": [
+        {
+          "body_id": 55542,
+          "name": "S/2017_J_18",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 29.425508203832596,
+      "bytes": 5798221,
+      "sha256": "052fefc9839d851126a8686eb31e6383fb7c34bde3dfcd4155c68701fc2ef948",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 47.57184615778724,
+      "local_max_velocity_mm_per_s": 0.6052940682401389,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55542-s-2017-j-18.evm"
+    },
+    {
+      "body_id": 55543,
+      "name": "S/2021_J_7",
+      "file": "jupiter-55543-s-2021-j-7.evm",
+      "contains": [
+        {
+          "body_id": 55543,
+          "name": "S/2021_J_7",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 49.28322005802434,
+      "bytes": 5843927,
+      "sha256": "84fccad32808f8b7bee5f77df69e2181c036c5701cbf24d3b2ae8e28f817840f",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 48.26947780556377,
+      "local_max_velocity_mm_per_s": 0.6149961780822188,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55543-s-2021-j-7.evm"
+    },
+    {
+      "body_id": 55544,
+      "name": "S/2021_J_8",
+      "file": "jupiter-55544-s-2021-j-8.evm",
+      "contains": [
+        {
+          "body_id": 55544,
+          "name": "S/2021_J_8",
+          "reference_id": 5
+        },
+        {
+          "body_id": 5,
+          "name": "Jupiter Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 599,
+          "name": "Jupiter",
+          "reference_id": 5
+        }
+      ],
+      "valid_et_s": [
+        -6341630400.0,
+        6309921600.0
+      ],
+      "coverage_tdb": [
+        "1799 JAN 16 00:00:00.000",
+        "2199 DEC 15 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 28.57888611556278,
+      "bytes": 5883601,
+      "sha256": "aebeed80cffb4433db39ff9e0e2e358c09d3116a1a9dd1e65734a8a9508f3787",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 38.2652050480237,
+      "local_max_velocity_mm_per_s": 0.5625955866393714,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/jupiter/jupiter-55544-s-2021-j-8.evm"
+    }
+  ]
+}
