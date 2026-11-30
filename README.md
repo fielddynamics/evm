@@ -169,6 +169,10 @@ supports queries between any covered targets.
 
 The full DE442 dataset is named `de442.evm`. Individual downloads add
 the NAIF ID and object name, such as `de442-301-moon.evm`.
+The combined archive covers **1549-12-31 through 2650-01-25 TDB** and
+occupies **33.25 MB**. The worst sampled position error across all 105
+reference pairs was **1.815 m** on 106,518 shared epochs.
+[Downloads and benchmark](https://github.com/fielddynamics/evm/tree/data/ephemeris-collections-v1/de442)
 
 The [Saturn satellite build](benchmarks/results/saturn-satellites.md)
 uses supplemental JPL kernels to create the same `.evm` packages

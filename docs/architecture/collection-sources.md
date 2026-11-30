@@ -51,6 +51,18 @@ default. To reuse verified local kernels for a satellite build, supply
 `--kernel-dir`. The build retains completed packages when an individual
 target fails and reports the missing targets in `audit.json`.
 
+Metis and Adrastea are published as date-range parts so each download
+fits within GitHub's file size limit. Each part is a standalone
+`.evm` archive with the reference chain and includes both interval
+endpoints. The part boundaries follow the existing Fourier pieces.
+To reproduce them and check each part against the source ephemeris:
+
+```sh
+uv run --locked --extra generation python scripts/partition_evm.py \
+  jupiter-data/jupiter-516-metis.evm --out metis-parts \
+  --kernel jup365.bsp --kernel de442.bsp
+```
+
 ## Query offline
 
 ```python

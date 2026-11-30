@@ -24,6 +24,25 @@ target IDs as DE442s, and the common coverage is **1549-12-31 through
 New objects require additional source SPKs. The downloader currently
 uses the official single DE442 file. [JPL DE442 source](https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp)
 
+## Full-span benchmark
+
+The completed build evaluated all 14 target IDs on 106,518 shared
+epochs across the source interval. It compared the Fourier model
+and a similarly sized Chebyshev refit against the original DE442
+SPK. Position errors below are maximum sampled Euclidean errors.
+
+| Representation | Raw model or kernel size | Gzip size | Local position | SSB position | Across 105 reference pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Packed Fourier | 35,110,672 B | 33,273,626 B | 1.146 m | 1.527 m | 1.815 m |
+| Chebyshev refit | 34,849,792 B | 33,468,418 B | 6,884 m | 6,880 m | 11,963 m |
+| Exact shared SPK subset | 119,738,368 B | 113,740,753 B | 0 m | 0 m | 0 m |
+
+The downloadable `.evm` archive is 33,254,904 bytes. Median warm
+scalar queries took 2,736 µs in the standard-library EVM runtime,
+11 µs for the Chebyshev refit in compiled CSPICE, and 9 µs for the
+exact SPK subset in CSPICE. EVM computes acceleration alongside
+position and velocity. [Full results](https://github.com/fielddynamics/evm/tree/data/ephemeris-collections-v1/de442)
+
 ## Build
 
 Run these commands from the repository root with Python 3.11 or later
