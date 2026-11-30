@@ -1,0 +1,320 @@
+{
+  "format": "evm-package-index-v1",
+  "expected_moon_targets": 5,
+  "packages": [
+    {
+      "body_id": 7,
+      "name": "Uranus Barycenter",
+      "file": "uranus-7-uranus-barycenter.evm",
+      "contains": [
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 30.734520882002077,
+      "bytes": 292751,
+      "sha256": "a43efde02ad028dfef0b6db44de9597c771042287596ccbfddefd6f36782b439",
+      "pieces": 57,
+      "sample_count": 1026,
+      "local_max_position_m": 42.112328031481816,
+      "local_max_velocity_mm_per_s": 0.7440719515181168,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-7-uranus-barycenter.evm"
+    },
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "file": "uranus-10-sun.evm",
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 27.08821825659543,
+      "bytes": 113628,
+      "sha256": "7359d191a6bc8ec0b16a3c6a06bcd902eca887db2f3f24ba8bf58d7a2ae6d4f3",
+      "pieces": 45,
+      "sample_count": 810,
+      "local_max_position_m": 45.75855360505137,
+      "local_max_velocity_mm_per_s": 0.7809762468255975,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-10-sun.evm"
+    },
+    {
+      "body_id": 701,
+      "name": "Ariel",
+      "file": "uranus-701-ariel.evm",
+      "contains": [
+        {
+          "body_id": 701,
+          "name": "Ariel",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 42.13474731167259,
+      "bytes": 7441050,
+      "sha256": "5470fbe36f224754c9685c268b35a2f7320fd7cc337438598ac242c85697fd7b",
+      "pieces": 313,
+      "sample_count": 5634,
+      "local_max_position_m": 58.177910646505914,
+      "local_max_velocity_mm_per_s": 251.41898305321206,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-701-ariel.evm"
+    },
+    {
+      "body_id": 702,
+      "name": "Umbriel",
+      "file": "uranus-702-umbriel.evm",
+      "contains": [
+        {
+          "body_id": 702,
+          "name": "Umbriel",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 33.237911074529016,
+      "bytes": 7186052,
+      "sha256": "dfe712a566c93d196e38d5dc485bee141b12f5f683bf2f45a55aa6736964227f",
+      "pieces": 313,
+      "sample_count": 5634,
+      "local_max_position_m": 36.2176881556689,
+      "local_max_velocity_mm_per_s": 237.6084901635508,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-702-umbriel.evm"
+    },
+    {
+      "body_id": 703,
+      "name": "Titania",
+      "file": "uranus-703-titania.evm",
+      "contains": [
+        {
+          "body_id": 703,
+          "name": "Titania",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 29.67130622465218,
+      "bytes": 4507542,
+      "sha256": "89c3f57eea16db9001cbacbce86c3aac706efef7f0746ba424d19961dc4f0b86",
+      "pieces": 99,
+      "sample_count": 1782,
+      "local_max_position_m": 43.973791757075205,
+      "local_max_velocity_mm_per_s": 156.70795304821218,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-703-titania.evm"
+    },
+    {
+      "body_id": 704,
+      "name": "Oberon",
+      "file": "uranus-704-oberon.evm",
+      "contains": [
+        {
+          "body_id": 704,
+          "name": "Oberon",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 41.53346476350966,
+      "bytes": 3684505,
+      "sha256": "2fe90236a8e9a10c845f258f33248890be741107a5b5ecf514f003cb0ae6ba77",
+      "pieces": 99,
+      "sample_count": 1782,
+      "local_max_position_m": 48.67678446306304,
+      "local_max_velocity_mm_per_s": 155.1911740609907,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-704-oberon.evm"
+    },
+    {
+      "body_id": 705,
+      "name": "Miranda",
+      "file": "uranus-705-miranda.evm",
+      "contains": [
+        {
+          "body_id": 705,
+          "name": "Miranda",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 38.411248210358124,
+      "bytes": 8973616,
+      "sha256": "43b52dffe2494f46372587286ade16988d6ee76a5f1f3072e8d13bc5314f60d8",
+      "pieces": 313,
+      "sample_count": 5634,
+      "local_max_position_m": 52.9301305991257,
+      "local_max_velocity_mm_per_s": 201.095760688433,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-705-miranda.evm"
+    },
+    {
+      "body_id": 799,
+      "name": "Uranus",
+      "file": "uranus-799-uranus.evm",
+      "contains": [
+        {
+          "body_id": 799,
+          "name": "Uranus",
+          "reference_id": 7
+        },
+        {
+          "body_id": 7,
+          "name": "Uranus Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716758.8160305,
+        3155025667.1836557
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:41.183",
+        "2099 DEC 24 00:01:07.183"
+      ],
+      "resolved_sampled_max_m": 31.993221607734164,
+      "bytes": 1769918,
+      "sha256": "c9871e653930b242914ad491851b692e1f6a9466e4de1ceaf9e4586319985851",
+      "pieces": 288,
+      "sample_count": 5184,
+      "local_max_position_m": 26.575928574160137,
+      "local_max_velocity_mm_per_s": 14.451193184592475,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/uranus/uranus-799-uranus.evm"
+    }
+  ]
+}

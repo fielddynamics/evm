@@ -1,0 +1,191 @@
+{
+  "format": "evm-package-index-v1",
+  "expected_moon_targets": 2,
+  "packages": [
+    {
+      "body_id": 4,
+      "name": "Mars Barycenter",
+      "file": "mars-4-mars-barycenter.evm",
+      "contains": [
+        {
+          "body_id": 4,
+          "name": "Mars Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622824000.0,
+        18934257600.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 01 00:00:00.000",
+        "2600 JAN 02 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 43.492782855587,
+      "bytes": 1136432,
+      "sha256": "358c0db4e6402b130b96615e399f89872d91440be3aff7fea119c5c4155972e5",
+      "pieces": 129,
+      "sample_count": 2322,
+      "local_max_position_m": 60.311454673058975,
+      "local_max_velocity_mm_per_s": 2.391744636895388,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/mars/mars-4-mars-barycenter.evm"
+    },
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "file": "mars-10-sun.evm",
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622824000.0,
+        18934257600.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 01 00:00:00.000",
+        "2600 JAN 02 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 23.769988179763235,
+      "bytes": 452702,
+      "sha256": "e2fb9c4285cecd04a38c82a97d20e180d702675e3b62261a72cc0b5f66a6e039",
+      "pieces": 117,
+      "sample_count": 2106,
+      "local_max_position_m": 42.636040729638836,
+      "local_max_velocity_mm_per_s": 0.743840811760961,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/mars/mars-10-sun.evm"
+    },
+    {
+      "body_id": 401,
+      "name": "Phobos",
+      "file": "mars-401-phobos.evm",
+      "contains": [
+        {
+          "body_id": 401,
+          "name": "Phobos",
+          "reference_id": 4
+        },
+        {
+          "body_id": 4,
+          "name": "Mars Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 499,
+          "name": "Mars",
+          "reference_id": 4
+        }
+      ],
+      "valid_et_s": [
+        -12622824000.0,
+        18934257600.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 01 00:00:00.000",
+        "2600 JAN 02 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 48.20672836659989,
+      "bytes": 28088879,
+      "sha256": "12a547c94e63de5632629f0f6cbaf54f6ae9574dd47b9ff9ed7dbd888a07f126",
+      "pieces": 2881,
+      "sample_count": 51858,
+      "local_max_position_m": 42.791449460568295,
+      "local_max_velocity_mm_per_s": 31.5724810115012,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/mars/mars-401-phobos.evm"
+    },
+    {
+      "body_id": 402,
+      "name": "Deimos",
+      "file": "mars-402-deimos.evm",
+      "contains": [
+        {
+          "body_id": 402,
+          "name": "Deimos",
+          "reference_id": 4
+        },
+        {
+          "body_id": 4,
+          "name": "Mars Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 499,
+          "name": "Mars",
+          "reference_id": 4
+        }
+      ],
+      "valid_et_s": [
+        -12622824000.0,
+        18934257600.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 01 00:00:00.000",
+        "2600 JAN 02 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 39.11213907308745,
+      "bytes": 14641908,
+      "sha256": "a206eee929679d4a6467a5f1a7af16ecc8263b4fda6834c98f025cd552b5b5f8",
+      "pieces": 1454,
+      "sample_count": 26172,
+      "local_max_position_m": 53.57514551850524,
+      "local_max_velocity_mm_per_s": 34.02029222723692,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/mars/mars-402-deimos.evm"
+    },
+    {
+      "body_id": 499,
+      "name": "Mars",
+      "file": "mars-499-mars.evm",
+      "contains": [
+        {
+          "body_id": 499,
+          "name": "Mars",
+          "reference_id": 4
+        },
+        {
+          "body_id": 4,
+          "name": "Mars Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622824000.0,
+        18934257600.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 01 00:00:00.000",
+        "2600 JAN 02 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 43.65771965633124,
+      "bytes": 1210573,
+      "sha256": "e912ef777de210a328ab0e2eb6263478ac378e7a336427e62c40986c4c867132",
+      "pieces": 92,
+      "sample_count": 1656,
+      "local_max_position_m": 0.415789405752774,
+      "local_max_velocity_mm_per_s": 0.06530813371300086,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/mars/mars-499-mars.evm"
+    }
+  ]
+}
