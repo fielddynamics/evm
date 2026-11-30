@@ -1,60 +1,50 @@
 # EVM · Epicycle Ephemeris Engine
 
-EVM fits compact Fourier models to JPL’s DE442s ephemeris. A model describes
+EVM fits compact Fourier models to JPL ephemerides. A model describes
 an object’s position as a sum of repeating motions called *epicycles*. Once
 you have the coefficients, the Python runtime can calculate position,
 velocity, and acceleration offline.
 
-The full-span benchmark covers **all 14 target IDs in DE442s**
-from **1849-12-26 through 2150-01-22 TDB**. On 29,469 shared test epochs, its
-worst sampled position error was **0.828 m** for local queries and
-**1.247 m** across all tested reference pairs. [Full benchmark](benchmarks/results/full-state-benchmark.md)
+## Download `.evm` files
+
+Start in [`data/`](data/). Browse by collection or download a file directly.
+
+| Collection | Browse all files | Direct download |
+| --- | --- | --- |
+| Planets | [Full DE442 and individual targets](data/planets/de442/) | [`de442.evm` (33.25 MB)](https://raw.githubusercontent.com/fielddynamics/evm/ephemeris-collections-v1/de442/de442.evm) |
+| Satellites | [Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto](data/satellites/) | [`saturn-606-titan.evm`](https://raw.githubusercontent.com/fielddynamics/evm/saturn-evm-v1/saturn-606-titan.evm) |
+| Asteroids | [Ceres, Vesta, and Bennu](data/asteroids/) | [`minor-body-2101955-bennu.evm`](https://raw.githubusercontent.com/fielddynamics/evm/ephemeris-collections-v1/small-bodies/minor-body-2101955-bennu.evm) |
+| Comets | [Halley](data/comets/) | [`minor-body-1000036-halley.evm`](https://raw.githubusercontent.com/fielddynamics/evm/ephemeris-collections-v1/small-bodies/minor-body-1000036-halley.evm) |
+
+Each collection lists file sizes and TDB coverage. Its release index and
+audit provide reference models, source kernels, measured errors, and
+SHA-256 checksums.
 
 ## Quick start
 
-Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
+Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). This
+example downloads the full planetary ephemeris and queries Earth's
+position relative to the Sun at J2000.
 
 ```sh
 git clone --single-branch --branch main https://github.com/fielddynamics/evm.git
 cd evm
-uv sync --locked --extra generation
-uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
-```
+uv sync --locked --no-dev
+curl -fL -o de442.evm https://raw.githubusercontent.com/fielddynamics/evm/ephemeris-collections-v1/de442/de442.evm
+uv run --locked --no-dev python - <<'PYTHON'
+from evm.runtime.segmented import SegmentedEphemeris
 
-The inspect command prints the source kernel’s SHA-256 and SPK segment
-inventory. To try the offline evaluator immediately, run the example
-below from the repository root. It uses a synthetic ellipse with known
-coefficients.
-
-```sh
-uv run --locked python - <<'PYTHON'
-from math import tau
-
-from evm.domain import Body, Epicycle, EpicycleSystem
-from evm.runtime import BodyModel, Ephemeris
-
-zero = (0.0, 0.0, 0.0)
-model = BodyModel(
-    Body(1, "Demo ellipse", "body_center", 0),
-    epoch_et_s=0.0,
-    valid_et_s=(0.0, 8.0),
-    system=EpicycleSystem(
-        offset_km=(3.0, 0.0, 0.0),
-        drift_km_per_s=zero,
-        epicycles=(Epicycle(tau / 8, (2.0, 0.0, 0.0), (0.0, 1.0, 0.0)),),
-    ),
-)
-state = Ephemeris([model]).state(1, et_s=2.0)
-print(tuple(round(value, 6) for value in state.position_km))
-# (3.0, 1.0, 0.0)
+ephemeris = SegmentedEphemeris.from_file("de442.evm")
+earth = ephemeris.state(399, et_s=0.0, reference_id=10)
+print(earth.position_km)
 PYTHON
 ```
 
-The runtime accepts version 1.0 body JSON files loaded
-with `Ephemeris.from_files(paths)`. Supply the queried objects and their
-reference chains. The solar system barycenter is implicit as NAIF ID 0.
-The CLI currently exposes kernel inspection. The packed full-span bundles
-are generated and read by the benchmark scripts.
+The loader verifies the archive's internal checksums and queries it
+offline. For source kernel inspection, use
+`uv run --locked --extra generation python -m evm.cli inspect de442s.bsp`.
+The repository's `de442s.bsp` is the smaller JPL source kernel used in
+the developer examples and benchmark below.
 
 ## How it works
 
@@ -172,7 +162,7 @@ the NAIF ID and object name, such as `de442-301-moon.evm`.
 The combined archive covers **1549-12-31 through 2650-01-25 TDB** and
 occupies **33.25 MB**. The worst sampled position error across all 105
 reference pairs was **1.815 m** on 106,518 shared epochs.
-[Downloads and benchmark](https://github.com/fielddynamics/evm/tree/data/ephemeris-collections-v1/de442)
+[Downloads and benchmark](data/planets/de442/)
 
 The [Saturn satellite build](benchmarks/results/saturn-satellites.md)
 uses supplemental JPL kernels to create the same `.evm` packages
@@ -182,11 +172,9 @@ The full-span Saturn builder packages each moon over its own source
 coverage. It generates a catalogue with TDB dates, included reference
 models, measured position errors, and SHA-256 checksums.
 
-Browse the [Saturn download catalogue](https://github.com/fielddynamics/evm/tree/data/saturn-evm-v1)
-for individual full-source packages. Each entry lists covered dates,
-included bodies, accuracy measurements, and a checksum.
+Browse the [Saturn download catalogue](data/satellites/saturn/)
+for individual full-source packages. The release index includes
+reference models, accuracy measurements, and checksums.
 
 The [planet, moon, and small-body build guide](docs/architecture/collection-sources.md)
 lists the source kernels and shows how to reproduce the collections.
-The [ephemeris download catalogue](https://github.com/fielddynamics/evm/tree/data/ephemeris-collections-v1)
-lists published files, coverage, and audits.
