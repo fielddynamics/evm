@@ -6,7 +6,7 @@ on:
       mode:
         description: Inspect DE442 or build the DE442 or Saturn model archive
         type: choice
-        options: [inventory, full, saturn, saturn-full]
+        options: [inventory, full, saturn, saturn-full, jupiter, mars, uranus, neptune, pluto, small-bodies]
         default: inventory
 
 permissions:
@@ -42,6 +42,17 @@ jobs:
             uv run --locked --extra generation python scripts/build_saturn.py --out release-data
             exit
           fi
+          case "$EVM_BUILD_MODE" in
+            jupiter|mars|uranus|neptune|pluto)
+              uv run --locked --extra generation python scripts/build_satellite_system.py \
+                --system "$EVM_BUILD_MODE" --out release-data
+              exit
+              ;;
+            small-bodies)
+              uv run --locked --extra generation python scripts/build_small_bodies.py --out release-data
+              exit
+              ;;
+          esac
           args=(--out release-data --workers 2)
           if [[ "$EVM_BUILD_MODE" == inventory ]]; then
             args+=(--inventory-only)

@@ -1,0 +1,39 @@
+{
+  "jupiter": {
+    "barycenter": 5,
+    "center": 599,
+    "kernels": {
+      "jup348.bsp": "9b04592fb6d5448eba480c347b60ed5f0629d049e59417c40039021b64662701",
+      "jup349.bsp": "a8f682fd0f156db47ee9672e0276f0842eb70d3ade8533fed59e38b6d5032971",
+      "jup365.bsp": "dbf016c01ba4d022154838000cf3f06962cf958ddc503a366f7fe8f81495c5cb"
+    }
+  },
+  "mars": {
+    "barycenter": 4,
+    "center": 499,
+    "kernels": {
+      "mar099.bsp": "9991e57b196bae1a096acc6e2afc6718102ee420d684695de0f0333064c046bc"
+    }
+  },
+  "uranus": {
+    "barycenter": 7,
+    "center": 799,
+    "kernels": {
+      "a_old_versions/ura111.bsp": "384647ab7fdc085eb573926a8db6326748518d4ad600d5ca6bdaa06f9c0d7bdc"
+    }
+  },
+  "neptune": {
+    "barycenter": 8,
+    "center": 899,
+    "kernels": {
+      "nep097.bsp": "5c1132fdc48c54e5d2e4eb663e1ed1a876911eae9433c203f29a5a1b5e1fa9b1"
+    }
+  },
+  "pluto": {
+    "barycenter": 9,
+    "center": 999,
+    "kernels": {
+      "plu060.bsp": "dfbb102491a26ed41ae08ca3f8963f22f0219df1d8f265ab87b9ad825a826fc6"
+    }
+  }
+}

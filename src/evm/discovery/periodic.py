@@ -34,14 +34,21 @@ class PeriodicFit:
             )
         intervals = round(duration / spacing_s)
         padding = round(padding_s / spacing_s)
+        tolerance = 4 * max(
+            abs(float(np.spacing(start_et_s))), abs(float(np.spacing(stop_et_s)))
+        )
         if (
             intervals < 1
             or padding < 1
-            or (intervals * spacing_s != duration or padding * spacing_s != padding_s)
+            or (
+                abs(intervals * spacing_s - duration) > tolerance
+                or padding * spacing_s != padding_s
+            )
         ):
             raise ValueError(
                 "Interval and padding must be integer multiples of the sample step"
             )
+        duration = intervals * spacing_s
         self.epoch_et_s = start_et_s
         self._intervals = intervals
         self._count = intervals + padding

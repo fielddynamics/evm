@@ -33,6 +33,15 @@ class PeriodicFitTest(unittest.TestCase):
             fit.intervening_positions(2, 0.37), actual, atol=1e-12
         )
 
+    def test_accepts_an_aligned_grid_at_a_fractional_ephemeris_epoch(self):
+        start = -3_155_716_758.817
+        stop = float(np.nextafter(start + 16, np.inf))
+        fit = PeriodicFit(
+            lambda t: np.zeros((t.size, 3)), start, stop, spacing_s=1, padding_s=4
+        )
+        self.assertEqual(fit.period_s, 20.0)
+        self.assertEqual(fit.intervening_positions(1, 0.37).shape, (16, 3))
+
     def test_rejects_unaligned_intervals(self):
         with self.assertRaisesRegex(ValueError, "integer multiples"):
             PeriodicFit(

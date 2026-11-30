@@ -12,11 +12,10 @@ worst sampled position error was **0.828 m** for local queries and
 
 ## Quick start
 
-Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The
-clone command selects the branch containing this README and the implementation.
+Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone --branch codex/saturn-full-coverage https://github.com/fielddynamics/evm.git
+git clone https://github.com/fielddynamics/evm.git
 cd evm
 uv sync --locked --extra generation
 uv run --locked --extra generation python -m evm.cli inspect de442s.bsp
@@ -182,3 +181,8 @@ models, measured position errors, and SHA-256 checksums.
 Browse the [Saturn download catalogue](https://github.com/fielddynamics/evm/tree/data/saturn-evm-v1)
 for individual full-source packages. Each entry lists covered dates,
 included bodies, accuracy measurements, and a checksum.
+
+The [planet, moon, and small-body build guide](docs/architecture/collection-sources.md)
+lists the source kernels and shows how to reproduce the collections.
+The [ephemeris download catalogue](https://github.com/fielddynamics/evm/tree/data/ephemeris-collections-v1)
+lists published files, coverage, and audits.
