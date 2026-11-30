@@ -1,0 +1,390 @@
+{
+  "format": "evm-package-index-v1",
+  "archive_format": "evm-segmented-v1",
+  "file_extension": ".evm",
+  "frame": "J2000",
+  "time_scale": "TDB",
+  "valid_et_s": [
+    -14200747200.0,
+    20514081600.0
+  ],
+  "source": {
+    "bytes": 119771136,
+    "expected_sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "name": "de442.bsp",
+    "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "url": null
+  },
+  "packages": [
+    {
+      "primary": {
+        "body_id": 1,
+        "name": "Mercury barycenter",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 1,
+          "name": "Mercury barycenter",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "1-mercury-barycenter/de442-1-mercury-barycenter.evm",
+      "bytes": 5262495,
+      "sha256": "5c69d729373cf7f2d544c184c8736289fd6d04f329696d3a25ccf2869aebcdd5",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/1-mercury-barycenter/de442-1-mercury-barycenter.evm"
+    },
+    {
+      "primary": {
+        "body_id": 2,
+        "name": "Venus barycenter",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 2,
+          "name": "Venus barycenter",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "2-venus-barycenter/de442-2-venus-barycenter.evm",
+      "bytes": 3398299,
+      "sha256": "2bdb2cd839e6f976c7dd2f63ea86ffe661d8212dae73e3e55097a5db92cbf294",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/2-venus-barycenter/de442-2-venus-barycenter.evm"
+    },
+    {
+      "primary": {
+        "body_id": 3,
+        "name": "Earth–Moon barycenter",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 3,
+          "name": "Earth–Moon barycenter",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "3-earth-moon-barycenter/de442-3-earth-moon-barycenter.evm",
+      "bytes": 3399642,
+      "sha256": "6a014fc247767e3271e8a6a27023605e22990e029705d75c87a1f74c0c0d51d1",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/3-earth-moon-barycenter/de442-3-earth-moon-barycenter.evm"
+    },
+    {
+      "primary": {
+        "body_id": 4,
+        "name": "Mars",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 4,
+          "name": "Mars",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "4-mars/de442-4-mars.evm",
+      "bytes": 2936194,
+      "sha256": "c5596e8cac7b89f09fdabc84bc110f0dcdda5e67b6cc4292608e96c700fbf10f",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/4-mars/de442-4-mars.evm"
+    },
+    {
+      "primary": {
+        "body_id": 5,
+        "name": "Jupiter",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 5,
+          "name": "Jupiter",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "5-jupiter/de442-5-jupiter.evm",
+      "bytes": 2936438,
+      "sha256": "bf13ee977009c138e797bdf4c83622e6d210cb8c358d4b824a1026bc25933a96",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/5-jupiter/de442-5-jupiter.evm"
+    },
+    {
+      "primary": {
+        "body_id": 6,
+        "name": "Saturn",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 6,
+          "name": "Saturn",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "6-saturn/de442-6-saturn.evm",
+      "bytes": 2934797,
+      "sha256": "adc4e2b96b29eb1c2331933c07e913bcb2e668e55379b1f31fc1b3a822f1d975",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/6-saturn/de442-6-saturn.evm"
+    },
+    {
+      "primary": {
+        "body_id": 7,
+        "name": "Uranus",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 7,
+          "name": "Uranus",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "7-uranus/de442-7-uranus.evm",
+      "bytes": 2934713,
+      "sha256": "af6796bcc9f1dbb5f5062e2277f0cd5d70879c455fcee297faae70dc83680bcb",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/7-uranus/de442-7-uranus.evm"
+    },
+    {
+      "primary": {
+        "body_id": 8,
+        "name": "Neptune",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 8,
+          "name": "Neptune",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "8-neptune/de442-8-neptune.evm",
+      "bytes": 2935273,
+      "sha256": "4fdb6cd5d39335445320d6bb6720cdd179fe255bbdce139e67bc51b7851af110",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/8-neptune/de442-8-neptune.evm"
+    },
+    {
+      "primary": {
+        "body_id": 9,
+        "name": "Pluto barycenter",
+        "reference_id": 10,
+        "target_kind": "system_barycenter"
+      },
+      "contains": [
+        {
+          "body_id": 9,
+          "name": "Pluto barycenter",
+          "reference_id": 10,
+          "target_kind": "system_barycenter"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "9-pluto-barycenter/de442-9-pluto-barycenter.evm",
+      "bytes": 2935271,
+      "sha256": "773e3a7fa9b3a93f484a44710731b3c34a81571499dd8d6cae7c982ac3bfd851",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/9-pluto-barycenter/de442-9-pluto-barycenter.evm"
+    },
+    {
+      "primary": {
+        "body_id": 10,
+        "name": "Sun",
+        "reference_id": 0,
+        "target_kind": "body_center"
+      },
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "10-sun/de442-10-sun.evm",
+      "bytes": 1454258,
+      "sha256": "5684fe9fc9bdb57793c4785e873923456b38bf2151506d0ca0b12df1d37d9d7d",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/10-sun/de442-10-sun.evm"
+    },
+    {
+      "primary": {
+        "body_id": 199,
+        "name": "Mercury",
+        "reference_id": 10,
+        "target_kind": "body_center"
+      },
+      "contains": [
+        {
+          "body_id": 199,
+          "name": "Mercury",
+          "reference_id": 10,
+          "target_kind": "body_center"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "199-mercury/de442-199-mercury.evm",
+      "bytes": 5262490,
+      "sha256": "3e239051adaf74dc9e5e12f24e7f91312cf23c02573b78365edd0bcd30c2192f",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/199-mercury/de442-199-mercury.evm"
+    },
+    {
+      "primary": {
+        "body_id": 299,
+        "name": "Venus",
+        "reference_id": 10,
+        "target_kind": "body_center"
+      },
+      "contains": [
+        {
+          "body_id": 299,
+          "name": "Venus",
+          "reference_id": 10,
+          "target_kind": "body_center"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "299-venus/de442-299-venus.evm",
+      "bytes": 3398292,
+      "sha256": "2b13c6196e9d50c9da66a4a87092e57efa27ae9fdd3cf9769cf6da89cc9e8464",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/299-venus/de442-299-venus.evm"
+    },
+    {
+      "primary": {
+        "body_id": 301,
+        "name": "Moon",
+        "reference_id": 399,
+        "target_kind": "body_center"
+      },
+      "contains": [
+        {
+          "body_id": 301,
+          "name": "Moon",
+          "reference_id": 399,
+          "target_kind": "body_center"
+        },
+        {
+          "body_id": 399,
+          "name": "Earth",
+          "reference_id": 10,
+          "target_kind": "body_center"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "301-moon/de442-301-moon.evm",
+      "bytes": 10918204,
+      "sha256": "fbe868e6292e494f6e99f8846fe76f9c252fe279e20c1e52357c60d14217fdfe",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/301-moon/de442-301-moon.evm"
+    },
+    {
+      "primary": {
+        "body_id": 399,
+        "name": "Earth",
+        "reference_id": 10,
+        "target_kind": "body_center"
+      },
+      "contains": [
+        {
+          "body_id": 399,
+          "name": "Earth",
+          "reference_id": 10,
+          "target_kind": "body_center"
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0,
+          "target_kind": "body_center"
+        }
+      ],
+      "file": "399-earth/de442-399-earth.evm",
+      "bytes": 5264368,
+      "sha256": "b7ed262ddc1fc69f84dd6bda63d9feae47d37530a31a86d5b885c8ef804ee81a",
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/399-earth/de442-399-earth.evm"
+    }
+  ],
+  "aggregate": {
+    "file": "de442.evm",
+    "bytes": 33254904,
+    "sha256": "7a5a4b86c1969f18abdad195fc9fde7d1708fa5960ee5cf000ee06c78fd303c7",
+    "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/de442/de442.evm"
+  }
+}
