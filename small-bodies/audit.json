@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "failures": {},
+  "sources": [
+    {
+      "name": "de442.bsp",
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp",
+      "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+      "bytes": 119771136
+    },
+    {
+      "name": "ceres.bsp",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%271%3B%27&EPHEM_TYPE=%27SPK%27&START_TIME=%271900-01-01%27&STOP_TIME=%272100-01-01%27",
+      "sha256": "3b59748b56439bb3b234fe2b5cd59e22fe110a889be4a386a86024fda74ee0f6",
+      "bytes": 3646464,
+      "horizons_solution": "*******************************************************************************\nJPL/HORIZONS                  1 Ceres (A801 AA)            2026-Nov-29 16:26:05\nRec #:       1 (+COV) Soln.date: 2021-Apr-13_11:04:44   # obs: 1075 (1995-2021)\n \nIAU76/J2000 helio. ecliptic osc. elements (au, days, deg., period=Julian yrs):"
+    },
+    {
+      "name": "vesta.bsp",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%274%3B%27&EPHEM_TYPE=%27SPK%27&START_TIME=%271900-01-01%27&STOP_TIME=%272100-01-01%27",
+      "sha256": "d14f9ae9b6b9055222ce5e3bc882e4d01df5e375b7444cfda98371a65df08c56",
+      "bytes": 3717120,
+      "horizons_solution": "*******************************************************************************\nJPL/HORIZONS                  4 Vesta (A807 FA)            2026-Nov-29 16:26:05\nRec #:       4 (+COV) Soln.date: 2021-Apr-13_11:15:57   # obs: 9451 (1950-2021)\n \nIAU76/J2000 helio. ecliptic osc. elements (au, days, deg., period=Julian yrs):"
+    },
+    {
+      "name": "halley.bsp",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D1P%3BCAP%27&EPHEM_TYPE=%27SPK%27&START_TIME=%271900-01-01%27&STOP_TIME=%272100-01-01%27",
+      "sha256": "b79427ff56a5d58d80b72b8a5722a3552eb7e0fbf19d18f81068aac1a6ec121d",
+      "bytes": 3637248,
+      "horizons_solution": "*******************************************************************************\nJPL/HORIZONS                      1P/Halley                2026-Nov-29 16:28:03\nRec #:90000030        Soln.date: 2025-Nov-21_15:57:34   # obs: 8518 (1835-1994)\n \nIAU76/J2000 helio. ecliptic osc. elements (au, days, deg., period=Julian yrs):"
+    },
+    {
+      "name": "sb-101955-118.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/spk/sb-101955-118.bsp",
+      "sha256": "10d86d940ab7786714c4018ed8a9723474f5aa0855377232d118acedbcbfb02d",
+      "bytes": 58368
+    }
+  ],
+  "package_count": 4,
+  "horizons_export_note": " SPK creation is not available for pre-computed objects in the major body index"
+}

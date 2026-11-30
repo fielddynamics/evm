@@ -8,3 +8,4 @@ for its dates, reference models, measured errors, and download names.
 - [Uranus system](uranus/)
 - [Neptune system](neptune/)
 - [Pluto system](pluto/)
+- [Ceres, Vesta, Bennu, and Halley](small-bodies/)

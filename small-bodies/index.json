@@ -1,0 +1,138 @@
+{
+  "format": "evm-package-index-v1",
+  "packages": [
+    {
+      "body_id": 1000036,
+      "name": "Halley",
+      "file": "minor-body-1000036-halley.evm",
+      "contains": [
+        {
+          "body_id": 1000036,
+          "name": "Halley",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716800.0,
+        3155716800.0
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:00.000",
+        "2100 JAN 01 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 31.155118645162098,
+      "bytes": 436632,
+      "sha256": "af9f67f0182d62ddf25d52694110c54ade732e836b831759a226a55ce87673ed",
+      "pieces": 86,
+      "sample_count": 1548,
+      "local_max_position_m": 46.954923780341254,
+      "local_max_velocity_mm_per_s": 0.7507904082438821,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/small-bodies/minor-body-1000036-halley.evm"
+    },
+    {
+      "body_id": 2101955,
+      "name": "Bennu",
+      "file": "minor-body-2101955-bennu.evm",
+      "contains": [
+        {
+          "body_id": 2101955,
+          "name": "Bennu",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        473342400.0,
+        738763200.0
+      ],
+      "coverage_tdb": [
+        "2015 JAN 01 00:00:00.000",
+        "2023 MAY 31 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 62.90970833537009,
+      "bytes": 79332,
+      "sha256": "4bd9d5dfed86fd8629fda029d7797d70b9d2549448d73c2150dcc0055ba4af9c",
+      "pieces": 38,
+      "sample_count": 684,
+      "local_max_position_m": 7.337554134280366,
+      "local_max_velocity_mm_per_s": 0.2487253427462345,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/small-bodies/minor-body-2101955-bennu.evm"
+    },
+    {
+      "body_id": 20000001,
+      "name": "Ceres",
+      "file": "minor-body-20000001-ceres.evm",
+      "contains": [
+        {
+          "body_id": 20000001,
+          "name": "Ceres",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716800.0,
+        3155716800.0
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:00.000",
+        "2100 JAN 01 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 45.01822651579412,
+      "bytes": 280933,
+      "sha256": "a749ce0382aff20973e9a6862f4001ce48fa4707044183de0e5f75ac227361eb",
+      "pieces": 55,
+      "sample_count": 990,
+      "local_max_position_m": 45.95064881189055,
+      "local_max_velocity_mm_per_s": 1.7063178421060579,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/small-bodies/minor-body-20000001-ceres.evm"
+    },
+    {
+      "body_id": 20000004,
+      "name": "Vesta",
+      "file": "minor-body-20000004-vesta.evm",
+      "contains": [
+        {
+          "body_id": 20000004,
+          "name": "Vesta",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -3155716800.0,
+        3155716800.0
+      ],
+      "coverage_tdb": [
+        "1900 JAN 01 00:00:00.000",
+        "2100 JAN 01 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 31.23733093928498,
+      "bytes": 273223,
+      "sha256": "e958123dc935f60d0f0608b8a541b0e9c9a749863273414ac647db950c4aa5c2",
+      "pieces": 55,
+      "sample_count": 990,
+      "local_max_position_m": 65.76202310880704,
+      "local_max_velocity_mm_per_s": 1.9409596804871405,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/small-bodies/minor-body-20000004-vesta.evm"
+    }
+  ],
+  "expected_targets": 4
+}
