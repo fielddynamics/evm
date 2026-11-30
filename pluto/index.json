@@ -1,0 +1,320 @@
+{
+  "format": "evm-package-index-v1",
+  "expected_moon_targets": 5,
+  "packages": [
+    {
+      "body_id": 9,
+      "name": "Pluto Barycenter",
+      "file": "pluto-9-pluto-barycenter.evm",
+      "contains": [
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 26.530562986460453,
+      "bytes": 486922,
+      "sha256": "d7f5ed564fc1cca14094022fe4fa6e1c58006f6829688e39dbdef0f73ab22006",
+      "pieces": 75,
+      "sample_count": 1350,
+      "local_max_position_m": 36.520425543999146,
+      "local_max_velocity_mm_per_s": 1.7841375523385132,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-9-pluto-barycenter.evm"
+    },
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "file": "pluto-10-sun.evm",
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 22.57392947525392,
+      "bytes": 198407,
+      "sha256": "6442625da304160cfb61318dca0310c9c668a931f0d4f8dbd25483a35af7f2bf",
+      "pieces": 63,
+      "sample_count": 1134,
+      "local_max_position_m": 43.877103801927,
+      "local_max_velocity_mm_per_s": 0.8462396302822502,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-10-sun.evm"
+    },
+    {
+      "body_id": 901,
+      "name": "Charon",
+      "file": "pluto-901-charon.evm",
+      "contains": [
+        {
+          "body_id": 901,
+          "name": "Charon",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 31.29261824419991,
+      "bytes": 1673233,
+      "sha256": "c1590afd0e6ece0a98031723921fe8dc3189fe6a1f907fc985ecee246fd1b8bc",
+      "pieces": 170,
+      "sample_count": 3060,
+      "local_max_position_m": 32.26366091242915,
+      "local_max_velocity_mm_per_s": 6.886055289673935,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-901-charon.evm"
+    },
+    {
+      "body_id": 902,
+      "name": "Nix",
+      "file": "pluto-902-nix.evm",
+      "contains": [
+        {
+          "body_id": 902,
+          "name": "Nix",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 34.284763458649586,
+      "bytes": 3706633,
+      "sha256": "14cdbd3f98cd1a68d0b440acff83d0482abb482251bc217aa3b36b1cb1b83a6d",
+      "pieces": 170,
+      "sample_count": 3060,
+      "local_max_position_m": 43.40165578791059,
+      "local_max_velocity_mm_per_s": 7.529231020239379,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-902-nix.evm"
+    },
+    {
+      "body_id": 903,
+      "name": "Hydra",
+      "file": "pluto-903-hydra.evm",
+      "contains": [
+        {
+          "body_id": 903,
+          "name": "Hydra",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 26.46083613708617,
+      "bytes": 3693433,
+      "sha256": "9ea4baf496391d1fa72cd10cad9ba900e1a76a2d2328fff8893123b806132ab8",
+      "pieces": 170,
+      "sample_count": 3060,
+      "local_max_position_m": 26.112334433372766,
+      "local_max_velocity_mm_per_s": 6.591417842338277,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-903-hydra.evm"
+    },
+    {
+      "body_id": 904,
+      "name": "Kerberos",
+      "file": "pluto-904-kerberos.evm",
+      "contains": [
+        {
+          "body_id": 904,
+          "name": "Kerberos",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 33.548294037289395,
+      "bytes": 3707549,
+      "sha256": "77e8cd01840be79b899cd07f20e4751f3bf44d615e6cebe383a0fac405b04fb4",
+      "pieces": 160,
+      "sample_count": 2880,
+      "local_max_position_m": 42.4969670585481,
+      "local_max_velocity_mm_per_s": 15.473201037372862,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-904-kerberos.evm"
+    },
+    {
+      "body_id": 905,
+      "name": "Styx",
+      "file": "pluto-905-styx.evm",
+      "contains": [
+        {
+          "body_id": 905,
+          "name": "Styx",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 29.047074921506532,
+      "bytes": 4593525,
+      "sha256": "611457b04cbc67374127356f25109462688280e3d58ebdba7d8b92025197941d",
+      "pieces": 170,
+      "sample_count": 3060,
+      "local_max_position_m": 50.556753759571365,
+      "local_max_velocity_mm_per_s": 7.994418697361084,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-905-styx.evm"
+    },
+    {
+      "body_id": 999,
+      "name": "Pluto",
+      "file": "pluto-999-pluto.evm",
+      "contains": [
+        {
+          "body_id": 999,
+          "name": "Pluto",
+          "reference_id": 9
+        },
+        {
+          "body_id": 9,
+          "name": "Pluto Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -6311304000.0,
+        6311217600.0
+      ],
+      "coverage_tdb": [
+        "1800 JAN 02 00:00:00.000",
+        "2199 DEC 30 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 40.90189266627264,
+      "bytes": 963722,
+      "sha256": "048594f4415125c7fe6f7c700284e5e78d1934a17e332a63c2e090bb0ad3a008",
+      "pieces": 164,
+      "sample_count": 2952,
+      "local_max_position_m": 57.764667862034244,
+      "local_max_velocity_mm_per_s": 8.310268100814541,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/pluto/pluto-999-pluto.evm"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "sources_in_load_order": [
+    {
+      "name": "plu060.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/plu060.bsp",
+      "sha256": "dfbb102491a26ed41ae08ca3f8963f22f0219df1d8f265ab87b9ad825a826fc6",
+      "bytes": 135207936
+    },
+    {
+      "name": "de442.bsp",
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de442.bsp",
+      "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+      "bytes": 119771136
+    }
+  ],
+  "source_moon_ids": [
+    901,
+    902,
+    903,
+    904,
+    905
+  ],
+  "requested_moon_ids": [
+    901,
+    902,
+    903,
+    904,
+    905
+  ],
+  "failed_targets": {},
+  "package_count": 8
+}

@@ -1,0 +1,148 @@
+{
+  "format": "evm-package-index-v1",
+  "expected_moon_targets": 1,
+  "packages": [
+    {
+      "body_id": 8,
+      "name": "Neptune Barycenter",
+      "file": "neptune-8-neptune-barycenter.evm",
+      "contains": [
+        {
+          "body_id": 8,
+          "name": "Neptune Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        12622651200.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2399 DEC 31 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 15.040833175690626,
+      "bytes": 884386,
+      "sha256": "e62f7eb25a07db770d7d8e6f9c21cf2aa2357bba7ffad47d075840dc1998c833",
+      "pieces": 111,
+      "sample_count": 1998,
+      "local_max_position_m": 35.53459560222483,
+      "local_max_velocity_mm_per_s": 1.877969698513361,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/neptune/neptune-8-neptune-barycenter.evm"
+    },
+    {
+      "body_id": 10,
+      "name": "Sun",
+      "file": "neptune-10-sun.evm",
+      "contains": [
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        12622651200.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2399 DEC 31 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 11.737429035616458,
+      "bytes": 369583,
+      "sha256": "55bf5046fa633e937a5720e3855a21f1427b15733a9ed56cadd87953a82222ad",
+      "pieces": 99,
+      "sample_count": 1782,
+      "local_max_position_m": 41.87053438945852,
+      "local_max_velocity_mm_per_s": 0.791673418359954,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/neptune/neptune-10-sun.evm"
+    },
+    {
+      "body_id": 801,
+      "name": "Triton",
+      "file": "neptune-801-triton.evm",
+      "contains": [
+        {
+          "body_id": 801,
+          "name": "Triton",
+          "reference_id": 8
+        },
+        {
+          "body_id": 8,
+          "name": "Neptune Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        },
+        {
+          "body_id": 899,
+          "name": "Neptune",
+          "reference_id": 8
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        12622651200.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2399 DEC 31 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 22.542403469453568,
+      "bytes": 4228029,
+      "sha256": "41e16f69afa75a73d81d9ff001323be488006e09919706978c566d5f50a4813f",
+      "pieces": 313,
+      "sample_count": 5634,
+      "local_max_position_m": 56.557995059498836,
+      "local_max_velocity_mm_per_s": 138.86383682230422,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/neptune/neptune-801-triton.evm"
+    },
+    {
+      "body_id": 899,
+      "name": "Neptune",
+      "file": "neptune-899-neptune.evm",
+      "contains": [
+        {
+          "body_id": 899,
+          "name": "Neptune",
+          "reference_id": 8
+        },
+        {
+          "body_id": 8,
+          "name": "Neptune Barycenter",
+          "reference_id": 10
+        },
+        {
+          "body_id": 10,
+          "name": "Sun",
+          "reference_id": 0
+        }
+      ],
+      "valid_et_s": [
+        -12622046400.0,
+        12622651200.0
+      ],
+      "coverage_tdb": [
+        "1600 JAN 10 00:00:00.000",
+        "2399 DEC 31 00:00:00.000"
+      ],
+      "resolved_sampled_max_m": 44.08353261278469,
+      "bytes": 2399084,
+      "sha256": "665304891f1755909c127bd7bcc2faac0489e5fe1933f0c5d11d570f04f8cf16",
+      "pieces": 288,
+      "sample_count": 5184,
+      "local_max_position_m": 103.17920071788338,
+      "local_max_velocity_mm_per_s": 13.116706649289121,
+      "download_url": "https://raw.githubusercontent.com/fielddynamics/evm/data/ephemeris-collections-v1/neptune/neptune-899-neptune.evm"
+    }
+  ]
+}
