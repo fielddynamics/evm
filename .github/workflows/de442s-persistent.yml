@@ -1,0 +1,27 @@
+name: DE442s persistent frequency research
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/de442s-persistent-frequencies]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --extra generation
+      - run: uv run --locked --extra generation python benchmarks/scripts/de442s_persistent.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: de442s-persistent-results
+          path: persistent-results/
